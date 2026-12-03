@@ -23,10 +23,12 @@
 				color: inherit;
 			}
 		}
-		// Note: th and td stay directly under the block so the :where() border color below can override them
 		th,	td {
 			padding: theme.$spacing-x1;
 			border: 1px solid;
+		}
+		th {
+			font-weight: theme.$font-weight-body;
 		}
 		nav {
 			margin: theme.$spacing-x2 0 0 0;
@@ -39,7 +41,7 @@
 		}
 	}
 	:where(.wp-block-calendar table:not(.has-background) th) {
-		background: color-mix(in srgb, theme.$color-bg 50%, theme.$color-black);
+		background: color-mix(in srgb, theme.$color-bg 60%, theme.$color-black);
 	}
 
 	// @use "@wordpress/base-styles/colors" as *;

@@ -29,6 +29,9 @@
 				}
 				article {
 					@include mixins.flex;
+					.wp-block-latest-comments__comment-excerpt, .wp-block-latest-comments__comment-meta {
+						margin-left: 0;
+					}
 				}
 			}
 		}
@@ -46,6 +49,7 @@
 				}
 				.wp-block-latest-comments__comment-meta {
 					time {
+						font-size: inherit;
 						display: block;
 						margin: theme.$spacing-x2 0 0 0;
 					}

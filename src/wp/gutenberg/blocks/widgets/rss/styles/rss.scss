@@ -56,6 +56,10 @@
 			&:last-child {
 				margin-bottom: 0;
 			}
+			.wp-block-rss__item-author, time {
+				font-size: inherit;
+				display: inline;
+			}
 			.wp-block-rss__item-excerpt {
 				margin: theme.$spacing-x2 0 0 0;
 			}

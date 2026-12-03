@@ -25,6 +25,7 @@
 			li {
 				margin: 0 0 theme.$spacing-x4 0;
 				overflow-wrap: break-word;
+				overflow: visible;
 				&:last-child {
 					margin-bottom: 0;
 				}
@@ -63,11 +64,12 @@
 						}
 					}
 				}
-				.wp-block-latest-posts__post-author {
+				.wp-block-latest-posts__post-author, time {
+					font-size: inherit;
 					display: inline;
-					&:before {
-						content: ' ';
-					}
+				}
+				.wp-block-latest-posts__post-author:before {
+					content: ' ';
 				}
 				time:before {
 					content: ' - ';

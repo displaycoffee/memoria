@@ -93,7 +93,6 @@
 	}
 	.wp-block-archives-dropdown, .wp-block-categories-dropdown {
 		@include mixins.respond(theme.$breakpoint-sm) {
-			max-width: 50%;
 			& > label:not(.screen-reader-text) {
 				width: 75px;
 			}

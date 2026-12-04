@@ -12,6 +12,7 @@ import { lightbox } from '@/wp/gutenberg/common/lightbox/scripts/lightbox';
 import { overlay } from '@/components/overlay/scripts/overlay';
 import { playlist } from '@/wp/gutenberg/blocks/media/playlist/scripts/playlist';
 import { search } from '@/wp/search/scripts/search';
+import { searchBlock } from '@/wp/gutenberg/blocks/widgets/search/scripts/search';
 import { slideout } from '@/components/slideout/scripts/slideout';
 import { tabs } from '@/wp/gutenberg/blocks/design/tabs/scripts/tabs';
 import { themeToggle } from '@/components/theme-toggle/scripts/theme-toggle';
@@ -39,6 +40,7 @@ export const container = {
 		lightbox.update();
 		playlist.update();
 		search.updateType();
+		searchBlock.update();
 		tabs.update();
 		themeToggle.update();
 	},
@@ -55,6 +57,7 @@ export const container = {
 		lightbox.init();
 		overlay.init();
 		playlist.init();
+		searchBlock.init();
 		slideout.init();
 		tabs.init();
 		themeToggle.init();

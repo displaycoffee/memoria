@@ -17,6 +17,9 @@
 		@include mixins.border-radius(0);
 		@extend %button-primary;
 		word-break: break-word;
+		svg {
+			fill: currentColor;
+		}
 	}
 	.wp-block-button .wp-block-button__link {
 		// Grow with wrapping text (e.g. custom widths on mobile) instead of the form button's fixed height and line-height
@@ -63,7 +66,7 @@
 
 	// Style block
 
-	.comment-form [class*="comment-form"]:not(.comment-form-cookies-consent), #loginform [class*="login"]:not(.login-remember, .login-submit), 
+	.comment-form [class*='comment-form']:not(.comment-form-cookies-consent), #loginform [class*='login']:not(.login-remember, .login-submit), 
 	.wp-block-archives-dropdown, .wp-block-categories-dropdown, .wp-block-search .wp-block-search__inside-wrapper {
 		@include mixins.flex-layout((flex-flow: row wrap));
 		@include mixins.gap(theme.$spacing-x2 theme.$spacing-x4);
@@ -84,7 +87,7 @@
 			}
 		}
 	}
-	#loginform [class*="login"]:not(.login-remember, .login-submit) {
+	#loginform [class*='login']:not(.login-remember, .login-submit) {
 		@include mixins.respond(theme.$breakpoint-sm) {
 			& > label:not(.screen-reader-text) {
 				width: 200px;

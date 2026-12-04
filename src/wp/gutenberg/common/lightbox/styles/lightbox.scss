@@ -34,10 +34,10 @@
 			@include mixins.position($type: absolute, $top: theme.$spacing-x2, $right: theme.$spacing-x2);
 			background-color: color-mix(in srgb, theme.$color-black 25%, transparent);
 			padding: theme.$spacing-x1;
-			@include mixins.border-radius(theme.$spacing-x1);
+			border-radius: theme.$spacing-x1;
 			opacity: 0;
 			visibility: hidden;
-			@include mixins.transition(opacity 0.5s ease-in-out);
+			transition: opacity 0.5s ease-in-out;
 			svg path {
 				fill: theme.$color-white;
 			}
@@ -96,7 +96,7 @@
 		}
 		.lightbox-close {
 			@include mixins.position($top: $lightbox-spacing, $right: $lightbox-spacing);
-			@include mixins.flex-parent(justify-content, flex-end);
+			justify-content: flex-end;
 		}
 		.lightbox-image {
 			cursor: default;
@@ -120,11 +120,11 @@
 				margin: auto 0;
 			}
 			.lightbox-navigation-previous {
-				@include mixins.flex-parent(justify-content, flex-start);
+				justify-content: flex-start;
 				left: $lightbox-spacing;
 			}
 			.lightbox-navigation-next {
-				@include mixins.flex-parent(justify-content, flex-end);
+				justify-content: flex-end;
 				right: $lightbox-spacing;
 				.button-label {
 					order: -1;

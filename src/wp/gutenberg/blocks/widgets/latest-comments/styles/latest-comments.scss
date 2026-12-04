@@ -23,12 +23,12 @@
 		&.has-avatars {
 			.wp-block-latest-comments__comment {
 				@include mixins.flex-layout((flex-flow: row nowrap));
-				@include mixins.gap(theme.$spacing-x2);
+				gap: theme.$spacing-x2;
 				.avatar, article {
 					min-width: 1px;
 				}
 				article {
-					@include mixins.flex;
+					flex: 1 1 0%;
 					.wp-block-latest-comments__comment-excerpt, .wp-block-latest-comments__comment-meta {
 						margin-left: 0;
 					}

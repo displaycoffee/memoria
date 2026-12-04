@@ -16,7 +16,7 @@
 		}
 		&.aligncenter {
 			display: flex;
-			@include mixins.flex-parent(justify-content, center);
+			justify-content: center;
 		}
 		svg {
 			display: block;
@@ -37,7 +37,7 @@
 	:where(.entry-content) {
 		.wp-block-icon {
 			@include mixins.flex-layout((display: inline-flex, flex-flow: column nowrap));
-			@include mixins.flex(0 0 auto);
+			flex: 0 0 auto;
 		}
 	}
 	:where(.wp-block-icon) svg {

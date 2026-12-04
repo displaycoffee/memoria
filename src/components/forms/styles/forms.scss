@@ -117,7 +117,7 @@
 	}
 	.choice-radio {
 		.icon-wrapper {
-			@include mixins.border-radius(50%);
+			border-radius: 50%;
 			.icon circle {
 				stroke-width: 16;
 			}
@@ -166,7 +166,7 @@
 
 	.form-actions {
 		@include mixins.flex-layout((flex-flow: row wrap));
-		@include mixins.gap($forms-form-actions-spacing);
+		gap: $forms-form-actions-spacing;
 	}
 
 //// FORMS - FORM FIELD
@@ -187,14 +187,14 @@
 
 	.form-field {
 		@include mixins.flex-layout((flex-flow: row wrap));
-		@include mixins.gap($forms-form-field-spacing-half $forms-form-field-spacing);
+		gap: $forms-form-field-spacing-half $forms-form-field-spacing;
 		&:has(.choice) {
 			.form-field-label {
 				top: 0;
 			}
 		}
 		.form-field-label, .form-field-control {
-			@include mixins.flex(1 1 100%);
+			flex: 1 1 100%;
 			min-width: 1px;
 		}
 		.form-field-label {
@@ -212,13 +212,13 @@
 	@include mixins.respond($forms-form-field-bp) {
 		.form-field {
 			.form-field-label {
-				@include mixins.flex(0 1 auto);
+				flex: 0 1 auto;
 				@include mixins.if-exists((
 					width: $forms-form-field-label-width,
 				));
 			}
 			.form-field-control {
-				@include mixins.flex;
+				flex: 1 1 0%;
 			}
 		}
 	}
@@ -328,7 +328,7 @@
 	// Style block
 
 	.toggle {
-		@include mixins.gap($forms-toggle-spacing);
+		gap: $forms-toggle-spacing;
 		&, .toggle-slider {
 			position: relative;
 		}
@@ -339,26 +339,26 @@
 			min-width: 1px;
 		}
 		.toggle-slider {
-			@include mixins.flex(0 0 auto);
+			flex: 0 0 auto;
 			@include mixins.sizing($forms-toggle-width, $forms-toggle-height);
 			background-color: $forms-toggle-color-01;
 			@if $forms-toggle-border-width != false and $forms-toggle-color-02 != false {
 				border: $forms-toggle-border-width solid $forms-toggle-color-02;
 			}
 			@if $forms-toggle-border-radius != false {
-				@include mixins.border-radius($forms-toggle-border-radius);
+				border-radius: $forms-toggle-border-radius;
 			}
-			@include mixins.transition(background-color 0.35s ease);
+			transition: background-color 0.35s ease;
 			.toggle-slider-circle {
 				@include mixins.sizing($forms-toggle-circle-size, auto);
 				@include mixins.position($type: absolute, $left: 0, $top: 0, $bottom: 0);
 				padding: $forms-toggle-circle-offset;
-				@include mixins.transition(transform 0.35s ease);
+				transition: transform 0.35s ease;
 				&:after {
 					content: '';
 					@include mixins.sizing(100%, 100%);
 					background-color: $forms-toggle-color-03;
-					@include mixins.border-radius(50%);
+					border-radius: 50%;
 				}
 			}
 		}

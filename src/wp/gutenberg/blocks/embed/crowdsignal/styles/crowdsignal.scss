@@ -29,7 +29,7 @@
 								outline-offset: 2px;
 							}
 							&, &:after {
-								@include mixins.border-radius(50%);
+								border-radius: 50%;
 							}
 							&:after {
 								content: '';

@@ -14,7 +14,7 @@
 		padding: 0;
 		&.is-flex-container {
 			@include mixins.flex-layout;
-			@include mixins.gap(theme.$spacing-x4);
+			gap: theme.$spacing-x4;
 			& > li {
 				margin: 0;
 				width: 100%;

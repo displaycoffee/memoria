@@ -13,23 +13,23 @@
 		display: grid;
 		grid-template-columns: 50% 1fr;
 		grid-template-rows: auto;
-		@include mixins.gap(theme.$spacing-x4);
+		gap: theme.$spacing-x4;
 		&.has-media-on-the-right {
 			grid-template-columns: 1fr 50%;
 		}
 		&.is-vertically-aligned-top {
 			& > .wp-block-media-text__content, & > .wp-block-media-text__media {
-				@include mixins.flex-child(align-self, start);
+				align-self: start;
 			}
 		}
 		&, &.is-vertically-aligned-center {
 			& > .wp-block-media-text__content, & > .wp-block-media-text__media {
-				@include mixins.flex-child(align-self, center);
+				align-self: center;
 			}
 		}
 		&.is-vertically-aligned-bottom {
 			& > .wp-block-media-text__content, & > .wp-block-media-text__media {
-				@include mixins.flex-child(align-self, end);
+				align-self: end;
 			}
 		}
 		&.has-media-on-the-right {

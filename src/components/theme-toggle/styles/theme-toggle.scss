@@ -28,7 +28,7 @@
 		margin: 0;
 		padding: theme.$spacing-x1;
 		line-height: 0;
-		@include mixins.border-radius(50%);
+		border-radius: 50%;
 		&:has(.theme-toggle-choice:focus-visible) {
 			outline: 1px solid $theme-toggle-color-01;
 			outline-offset: 2px;

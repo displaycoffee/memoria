@@ -9,7 +9,7 @@
 	// Style block
 
 	figure.wp-block-gallery.has-nested-images:where(.is-layout-flex) {
-		@include mixins.flex-parent(align-items, normal);
+		align-items: normal;
 	}
 	.wp-block-gallery.has-nested-images:where(.is-layout-flex) {		
 		&:not(.is-cropped) {
@@ -19,13 +19,13 @@
 			}
 		}
 		&.is-cropped figure.wp-block-image:not(#individual-image) {
-			@include mixins.flex-child(align-self, inherit);
+			align-self: inherit;
 			& > div:not(.components-drop-zone), & > a {
 				display: flex;
 			}
 			a, img {
 				@include mixins.sizing(100%, 100%);
-				@include mixins.flex(1 0 0%);
+				flex: 1 0 0%;
 				object-fit: cover;
 			}
 		}
@@ -102,7 +102,7 @@
 			}
 			&.is-style-rounded, &.has-custom-border {
 				& > div, & > a {
-					@include mixins.flex(1 1 auto);
+					flex: 1 1 auto;
 				}
 				&:before {
 					content: none;

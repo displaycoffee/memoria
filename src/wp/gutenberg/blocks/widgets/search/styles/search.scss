@@ -36,7 +36,7 @@
 			}
 			.wp-block-search__inside-wrapper {
 				overflow: hidden;
-				@include mixins.gap(0);
+				gap: 0;
 				.wp-block-search__input {
 					width: 0 !important;
 					min-width: 0 !important;
@@ -55,9 +55,9 @@
 			margin: 0 0 theme.$spacing-x1 0;
 		}
 		.wp-block-search__inside-wrapper {
-			@include mixins.gap(10px);
+			gap: theme.$spacing-x2;
 			.block-editor-rich-text__editable.wp-block-search__button {
-				@include mixins.flex(0 1 auto);
+				flex: 0 1 auto;
 				margin-left: 0;
 			}
 		}

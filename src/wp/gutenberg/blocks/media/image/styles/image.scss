@@ -63,5 +63,5 @@
 		}
 	}
 	:where(.wp-block-image.is-style-rounded img, .wp-block-image .is-style-rounded img) {
-		@include mixins.border-radius(9999px);
+		border-radius: 9999px;
 	}

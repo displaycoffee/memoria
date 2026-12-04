@@ -14,7 +14,7 @@
 		cursor: pointer;
 		@extend %buttons;
 		@extend %button;
-		@include mixins.border-radius(0);
+		border-radius: 0;
 		@extend %button-primary;
 		word-break: break-word;
 		svg {
@@ -69,17 +69,17 @@
 	.comment-form [class*='comment-form']:not(.comment-form-cookies-consent), #loginform [class*='login']:not(.login-remember, .login-submit), 
 	.wp-block-archives-dropdown, .wp-block-categories-dropdown, .wp-block-search .wp-block-search__inside-wrapper {
 		@include mixins.flex-layout((flex-flow: row wrap));
-		@include mixins.gap(theme.$spacing-x2 theme.$spacing-x4);
+		gap: theme.$spacing-x2 theme.$spacing-x4;
 		& > * {
 			min-width: 1px;
-			@include mixins.flex(1 1 100%);
+			flex: 1 1 100%;
 		}
 		@include mixins.respond(theme.$breakpoint-sm) {
 			& > * {
-				@include mixins.flex;
+				flex: 1 1 0%;
 			}
 			& > label:not(.screen-reader-text), & > button {
-				@include mixins.flex(0 1 auto);
+				flex: 0 1 auto;
 			}
 			& > label:not(.screen-reader-text) {
 				width: 100px;

@@ -17,9 +17,9 @@
 			font-size: functions.em(16px, rem);
 		}
 		.wp-block-accordion-heading__toggle {
-			@include mixins.flex-display(flex);
-			@include mixins.flex-parent(justify-content, flex-start);
-			@include mixins.gap(theme.$spacing-x2);
+			display: flex;
+			justify-content: flex-start;
+			gap: theme.$spacing-x2;
 			width: 100%;
 			border: 0;
 			background-color: transparent;
@@ -37,10 +37,10 @@
 				text-decoration: none;
 			}
 			.wp-block-accordion-heading__toggle-title {
-				@include mixins.flex;
+				flex: 1 1 0%;
 			}
 			.wp-block-accordion-heading__toggle-icon {
-				@include mixins.flex(0 1 auto);
+				flex: 0 1 auto;
 				@include mixins.flex-layout((display: inline-flex, flex-flow: column nowrap));
 				@include mixins.sizing(theme.$icon-xl, theme.$icon-xl);
 				line-height: theme.$icon-xl;

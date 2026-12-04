@@ -75,7 +75,7 @@
 		$selector: '.wp-block-#{$block}';
 		#{$selector} {
 			&.aligncenter {
-				@include mixins.flex-parent(justify-content, center);
+				justify-content: center;
 			}
 			#{$selector}-previous, #{$selector}-next {
 				#{$selector}-previous-arrow, #{$selector}-next-arrow {
@@ -90,7 +90,7 @@
 			}
 			#{$selector}-numbers {
 				@include mixins.flex-layout((align-items: center));
-				@include mixins.gap(theme.$spacing-x4);
+				gap: theme.$spacing-x4;
 				.page-numbers {
 					min-width: 1px;
 				}
@@ -111,12 +111,12 @@
 
 	.wp-block-post-navigation-link {
 		@include mixins.flex-layout((align-items: center));
-		@include mixins.gap(theme.$spacing-x1);
+		gap: theme.$spacing-x1;
 		&.has-text-align-center {
-			@include mixins.flex-parent(justify-content, center);
+			justify-content: center;
 		}
 		&.has-text-align-right {
-			@include mixins.flex-parent(justify-content, flex-end);
+			justify-content: flex-end;
 		}
 	}
 

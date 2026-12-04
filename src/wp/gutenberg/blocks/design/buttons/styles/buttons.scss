@@ -14,31 +14,31 @@
 
 	.wp-block-buttons {
 		&.is-vertical {
-			@include mixins.flex-direction(column);
+			flex-direction: column;
 			& > .wp-block-button:last-child {
 				margin-bottom: 0;
 			}
 		}
 		&.is-content-justification-left {
-			@include mixins.flex-parent(justify-content, flex-start);
+			justify-content: flex-start;
 			&.is-vertical {
-				@include mixins.flex-parent(align-items, flex-start);
+				align-items: flex-start;
 			}
 		}
 		&.is-content-justification-center {
-			@include mixins.flex-parent(justify-content, center);
+			justify-content: center;
 			&.is-vertical {
-				@include mixins.flex-parent(align-items, center);
+				align-items: center;
 			}
 		}
 		&.is-content-justification-right {
-			@include mixins.flex-parent(justify-content, flex-end);
+			justify-content: flex-end;
 			&.is-vertical {
-				@include mixins.flex-parent(align-items, flex-end);
+				align-items: flex-end;
 			}
 		}
 		&.is-content-justification-space-between {
-			@include mixins.flex-parent(justify-content, space-between);
+			justify-content: space-between;
 		}
 		&.aligncenter {
 			text-align: center;

@@ -36,15 +36,15 @@
 
 	.section {
 		opacity: 0;
-		@include mixins.transform(translateY(30px));
-		@include mixins.transition($blocks-section-transition);
+		transform: translateY(30px);
+		transition: $blocks-section-transition;
 		&.section-visible {
 			opacity: 1;
-			@include mixins.transform(translateY(0));
+			transform: translateY(0);
 		}
 		@media (prefers-reduced-motion: reduce) {
 			opacity: 1;
-			@include mixins.transform(none);
+			transform: none;
 			transition: none;
 		}
 	}

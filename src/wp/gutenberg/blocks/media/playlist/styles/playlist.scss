@@ -40,7 +40,7 @@
 				outline-offset: revert;
 			}
 			.waveform-player-inner .waveform-body {
-				@include mixins.gap(0);
+				gap: 0;
 				.waveform-info {
 					padding: theme.$spacing-x2 0;
 				}
@@ -52,7 +52,7 @@
 		}
 		.waveform-btn {
 			border: none;
-			@include mixins.border-radius(0);
+			border-radius: 0;
 			width: $waveform-player-height;
 			height: $waveform-player-height;
 			min-width: $waveform-player-height;
@@ -93,13 +93,13 @@
 			font-size: inherit;
 		}
 		.waveform-info {
-			@include mixins.gap(theme.$spacing-x2);
+			gap: theme.$spacing-x2;
 		}
 		.waveform-artist {
 			opacity: 0.7;
 		}
 		.waveform-artwork {
-			@include mixins.border-radius(0 !important);
+			border-radius: 0 !important;
 		}
 		.wp-block-playlist__tracklist {
 			margin: 0;

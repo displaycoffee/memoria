@@ -10,7 +10,7 @@
 
 	.wp-block-tag-cloud {
 		&.aligncenter {
-			@include mixins.flex-parent(justify-content, center);
+			justify-content: center;
 			text-align: center;
 		}
 		a, span {
@@ -30,7 +30,7 @@
 	}
 	:where(.wp-block-tag-cloud.is-style-outline) {
 		@include mixins.flex-layout;
-		@include mixins.gap(theme.$spacing-x2);
+		gap: theme.$spacing-x2;
 	}
 	:where(.wp-block-tag-cloud.is-style-outline a) {
 		border: 1px solid currentColor;

@@ -32,11 +32,11 @@
 			// Note: child combinators, so an expanded dropdown doesn't also open the dropdowns nested in its content (e.g. a navigation block's submenus)
 			& > .dropdown-button {
 				.dropdown-button-toggle .icon-wrapper {
-					@include mixins.transform(rotate(180deg));
+					transform: rotate(180deg);
 				}
 			}
 			& > .dropdown-content {
-				@include mixins.transition($dropdown-transition-open);
+				transition: $dropdown-transition-open;
 				z-index: 1;
 				opacity: 1;
 				visibility: visible;
@@ -55,7 +55,7 @@
 		.dropdown-button {
 			height: $dropdown-height;
 			line-height: $dropdown-height;
-			@include mixins.gap($dropdown-spacing);
+			gap: $dropdown-spacing;
 			padding: 0 $dropdown-spacing;
 			@if $dropdown-color-01 != $dropdown-color-04 {
 				border-color: $dropdown-color-01;
@@ -71,12 +71,12 @@
 				min-width: 1px;
 			}
 			a {
-				@include mixins.flex(0 1 auto);
+				flex: 0 1 auto;
 			}
 			.dropdown-button-toggle {
-				@include mixins.flex;
+				flex: 1 1 0%;
 				.icon-wrapper {
-					@include mixins.transition(transform ease $dropdown-duration);
+					transition: transform ease $dropdown-duration;
 					margin-left: auto;
 					order: 9999;
 					.icon path {
@@ -93,7 +93,7 @@
 			margin: $dropdown-content-gap 0 0 0;
 			opacity: 0;
 			visibility: hidden;
-			@include mixins.transition($dropdown-transition-closed);
+			transition: $dropdown-transition-closed;
 			transform-origin: top;
 			@media (prefers-reduced-motion: no-preference) {
 				transform: $dropdown-transform-closed;

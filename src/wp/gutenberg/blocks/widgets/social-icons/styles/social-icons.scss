@@ -46,10 +46,10 @@
 		}
 		&.aligncenter {
 			display: flex;
-			@include mixins.flex-parent(justify-content, center);
+			justify-content: center;
 		}
 		&.alignright {
-			@include mixins.flex-parent(justify-content, flex-end);
+			justify-content: flex-end;
 		}
 		&.is-style-pill-shape {
 			.wp-social-link {

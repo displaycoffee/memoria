@@ -20,11 +20,11 @@
 				margin: 0;
 			}
 			.column-header-details, .column-header-search {
-				@include mixins.flex(1 1 100%);
+				flex: 1 1 100%;
 			}
 			.column-header-details {
 				.column {
-					@include mixins.flex(0 1 auto);
+					flex: 0 1 auto;
 				}
 				.column-header-details-logo {
 					width: 50px;
@@ -43,7 +43,7 @@
 		.header {
 			.row-header {
 				.column-header-details, .column-header-search {
-					@include mixins.flex;
+					flex: 1 1 0%;
 				}
 				.column-header-search {
 					@include mixins.position($type: relative, $top: 6px);

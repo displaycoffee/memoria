@@ -24,7 +24,7 @@
 			.column-footer-social-links {
 				.social-links {
 					@include mixins.flex-layout((align-items: center));
-					@include mixins.gap(theme.$spacing-x2);
+					gap: theme.$spacing-x2;
 					.social-link {
 						line-height: 0;
 					}
@@ -38,11 +38,11 @@
 				margin: 0 0 theme.$spacing-x8 0;
 			}
 			.row-footer {
-				@include mixins.gap(theme.$spacing-x8);
+				gap: theme.$spacing-x8;
 				.column-footer-social-links {
 					order: 99;
 					.social-links {
-						@include mixins.flex-parent(justify-content, flex-end);
+						justify-content: flex-end;
 					}
 				}
 			}
@@ -61,7 +61,7 @@
 		.footer {
 			.row-footer {
 				.column {
-					@include mixins.flex(1 1 100%);
+					flex: 1 1 100%;
 					min-width: 1px;
 				}
 			}

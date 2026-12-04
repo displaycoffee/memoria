@@ -37,7 +37,7 @@
 
 	%buttons {
 		@include mixins.flex-layout((display: inline-flex, flex-flow: row nowrap, align-items: center, justify-content: center));
-		@include mixins.gap(theme.$spacing-x1);
+		gap: theme.$spacing-x1;
 		border: 0;
 	}
 	%button {

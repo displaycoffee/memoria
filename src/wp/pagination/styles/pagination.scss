@@ -19,7 +19,7 @@
 				font-weight: theme.$font-weight-body;
 			}
 			.pagination-list-item-navigation a {
-				@include mixins.gap(theme.$spacing-x1);
+				gap: theme.$spacing-x1;
 				.icon-wrapper {
 					@include mixins.position($type: relative, $top: 1.5px);
 				}

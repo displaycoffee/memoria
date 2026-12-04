@@ -10,7 +10,7 @@
 
 	.icon-wrapper {
 		@include mixins.flex-layout((display: inline-flex, flex-flow: column nowrap));
-		@include mixins.flex(0 0 auto);
+		flex: 0 0 auto;
 		@include mixins.icon-sizing(theme.$icon-md);
 		.icon {
 			display: block;

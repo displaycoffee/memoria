@@ -81,7 +81,7 @@
 		}
 		&.is-grid:not(.is-layout-grid) {
 			@include mixins.flex-layout;
-			@include mixins.gap(theme.$spacing-x4);
+			gap: theme.$spacing-x4;
 			li {
 				width: 100%;
 				margin: 0;

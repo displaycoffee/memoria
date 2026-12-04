@@ -26,7 +26,7 @@
 
 	@mixin submenu-open {
 		// Same as an expanded dropdown's content in dropdown.scss
-		@include mixins.transition((opacity $navigation-duration ease, transform $navigation-duration ease, visibility $navigation-duration));
+		transition: opacity $navigation-duration ease, transform $navigation-duration ease, visibility $navigation-duration;
 		z-index: 1;
 		opacity: 1;
 		visibility: visible;
@@ -46,7 +46,7 @@
 		}
 		.wp-block-navigation__container {
 			@include mixins.flex-layout((flex-flow: row wrap, align-items: center));
-			@include mixins.gap($navigation-spacing);
+			gap: $navigation-spacing;
 			width: 100%;
 		}
 		&.no-wrap .wp-block-navigation__container {
@@ -76,7 +76,7 @@
 		.wp-block-navigation-item {
 			position: relative;
 			@include mixins.flex-layout((flex-flow: row nowrap, align-items: center));
-			@include mixins.gap(theme.$spacing-x1);
+			gap: theme.$spacing-x1;
 		}
 		&.has-text-color .wp-block-navigation-item__content {
 			color: inherit;
@@ -102,7 +102,7 @@
 			font: inherit;
 			line-height: inherit;
 			color: theme.$color-link;
-			@include mixins.transition(color theme.$duration-base ease-in-out);
+			transition: color theme.$duration-base ease-in-out;
 			&:active, &:hover {
 				color: theme.$color-link-hover;
 			}
@@ -112,7 +112,7 @@
 		}
 		.wp-block-navigation__submenu-icon {
 			@include mixins.flex-layout((display: inline-flex, flex-flow: column nowrap));
-			@include mixins.flex(0 0 auto);
+			flex: 0 0 auto;
 			@include mixins.icon-sizing(theme.$icon-md);
 			padding: 2.5px;
 			svg {
@@ -120,7 +120,7 @@
 				margin: auto;
 				@include mixins.sizing(100%, 100%);
 				line-height: 1;
-				@include mixins.transition(transform ease $navigation-duration);
+				transition: transform ease $navigation-duration;
 				stroke: theme.$color-body;
 			}
 		}
@@ -128,7 +128,7 @@
 			stroke: currentColor;
 		}
 		.dropdown-expanded > .wp-block-navigation__submenu-icon svg {
-			@include mixins.transform(rotate(180deg));
+			transform: rotate(180deg);
 		}
 		.open-on-click {
 			// Open on click: the arrow is a span after the toggle, not inside it, so the toggle's padding goes under the arrow and the arrow lets clicks through to it (like WordPress)
@@ -164,8 +164,8 @@
 				}
 			}
 			.wp-block-navigation-item__content {
-				@include mixins.flex(1 1 auto);
-				@include mixins.flex-parent(justify-content, flex-start);
+				flex: 1 1 auto;
+				justify-content: flex-start;
 				min-width: 1px;
 			}
 
@@ -182,7 +182,7 @@
 				}
 			}
 			.dropdown > .wp-block-navigation__submenu-icon svg {
-				@include mixins.transform(rotate(-90deg));
+				transform: rotate(-90deg);
 			}
 		}
 
@@ -235,7 +235,7 @@
 				.wp-block-navigation__container {
 					flex-flow: column nowrap;
 					align-items: flex-start;
-					@include mixins.gap(theme.$spacing-x2);
+					gap: theme.$spacing-x2;
 					font-size: functions.em(16px, rem);
 				}
 				.wp-block-navigation-item {
@@ -286,7 +286,7 @@
 					}
 				}
 				.dropdown-content .dropdown > .wp-block-navigation__submenu-icon svg {
-					@include mixins.transform(rotate(90deg));
+					transform: rotate(90deg);
 				}
 			}
 		}

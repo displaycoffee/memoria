@@ -21,7 +21,7 @@
 		min-height: 240px;
 	}
 	.wp-block-group.is-layout-flex .wp-block-embed {
-		@include mixins.flex;
+		flex: 1 1 0%;
 	}
 	:where(.wp-block-group.is-layout-flex .wp-block-embed) {
 		min-width: 0;
@@ -113,7 +113,7 @@
 		.wp-block-embed-pinterest {
 			#{$embed-wrapper-selector} {
 				&, &:after, iframe {
-					@include mixins.border-radius(18px);
+					border-radius: 18px;
 				}
 			}
 		}
@@ -127,7 +127,7 @@
 		.wp-block-embed-speaker-deck {
 			#{$embed-wrapper-selector} {
 				&, &:after, iframe {
-					@include mixins.border-radius(10px);
+					border-radius: 10px;
 				}
 				&:after {
 					border-color: rgba(0, 0, 0, 0.5);
@@ -137,7 +137,7 @@
 		.wp-block-embed-twitter, .wp-block-embed-x {
 			#{$embed-wrapper-selector} {
 				&, &:after, iframe {
-					@include mixins.border-radius(14px);
+					border-radius: 14px;
 				}
 				&:after {
 					border-color: #cfd9de;

@@ -25,7 +25,7 @@
 	.wp-block-categories-dropdown {
 		// Note: the editor's label is a div (the frontend's is a label, which common/forms sizes)
 		& > div.wp-block-categories__label:not(.screen-reader-text) {
-			@include mixins.flex(0 1 auto);
+			flex: 0 1 auto;
 			width: auto;
 		}
 	}

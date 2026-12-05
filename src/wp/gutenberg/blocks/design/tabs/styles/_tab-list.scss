@@ -28,7 +28,7 @@
 				&:after {
 					content: '';
 					display: block;
-					@include mixins.position($type: absolute, $bottom: 0, $left: 0, $right: 0);
+					@include mixins.position($bottom: 0, $left: 0, $right: 0);
 					border-bottom: 1px solid currentColor;
 				}
 			}

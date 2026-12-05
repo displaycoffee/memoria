@@ -87,7 +87,7 @@
 	// The presets, SVG filters and filter rules live in wp/gutenberg/common/supports/Supports.tsx, so the colors are only in one place
 	// Note: keep the SVG out of the way without display: none, which stops some browsers from applying its filters
 	.duotone-filters {
-		@include mixins.position($type: absolute, $top: 0, $left: 0);
+		@include mixins.position($top: 0, $left: 0);
 		overflow: hidden;
 		pointer-events: none;
 	}

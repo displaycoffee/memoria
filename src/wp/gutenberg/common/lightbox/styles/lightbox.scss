@@ -31,7 +31,7 @@
 		}
 		& > .lightbox-trigger {
 			cursor: pointer;
-			@include mixins.position($type: absolute, $top: theme.$spacing-x2, $right: theme.$spacing-x2);
+			@include mixins.position($top: theme.$spacing-x2, $right: theme.$spacing-x2);
 			background-color: color-mix(in srgb, theme.$color-black 25%, transparent);
 			padding: theme.$spacing-x1;
 			border-radius: theme.$spacing-x1;
@@ -89,13 +89,13 @@
 			height: 100%;
 		}
 		.lightbox-close, .lightbox-navigation .lightbox-navigation-button {
+			position: absolute;
 			@include mixins.sizing($lightbox-button-width, $lightbox-button-height);
 			line-height: $lightbox-button-height;
 			padding: 0;
-			position: absolute;
 		}
 		.lightbox-close {
-			@include mixins.position($top: $lightbox-spacing, $right: $lightbox-spacing);
+			@include mixins.position($type: null, $top: $lightbox-spacing, $right: $lightbox-spacing);
 			justify-content: flex-end;
 		}
 		.lightbox-image {
@@ -116,7 +116,7 @@
 				display: none;
 			}
 			.lightbox-navigation-button {
-				@include mixins.position($top: 0, $bottom: 0);
+				@include mixins.position($type: null, $top: 0, $bottom: 0);
 				margin: auto 0;
 			}
 			.lightbox-navigation-previous {

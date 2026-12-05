@@ -32,8 +32,7 @@
 		}
 		.wp-block-post-featured-image__overlay {
 			&.has-background-dim {
-				position: absolute;
-				inset: 0;
+				@include mixins.position($inset: 0);
 				background-color: theme.$color-black;
 			}
 			&.has-background-gradient {

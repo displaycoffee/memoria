@@ -22,7 +22,7 @@
 		visibility: visible;
 		transform: none;		
 		&[hidden] {
-			@include mixins.position($type: absolute, $top: auto, $left: 0, $right: 0, $z: -1);
+			@include mixins.position($top: auto, $left: 0, $right: 0, $z: -1);
 			opacity: 0;
 			visibility: hidden;
 			transition: $accordion-transition-closed;

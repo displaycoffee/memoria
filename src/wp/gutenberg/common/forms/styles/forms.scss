@@ -158,7 +158,7 @@
 				$select-icon-size: 16px;
 				$select-mask-image: functions.svg-encode('<svg viewBox="0 0 24 24"><path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6"></path></svg>');
 				content: '';
-				@include mixins.position($type: absolute, $right: theme.$spacing-x2, $bottom: (extends.$forms-select-height - $select-icon-size) * 0.5);
+				@include mixins.position($right: theme.$spacing-x2, $bottom: (extends.$forms-select-height - $select-icon-size) * 0.5);
 				@include mixins.sizing($select-icon-size, $select-icon-size);
 				background-color: theme.$color-form-field-body;
 				mask: $select-mask-image center / contain no-repeat;

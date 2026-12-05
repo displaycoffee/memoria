@@ -11,8 +11,8 @@
 	$dropdown-color-01: theme.$color-border; // dropdown button border
 	$dropdown-color-02: theme.$color-bg; // dropdown button background
 	$dropdown-color-03: theme.$color-body; // dropdown button label
-	$dropdown-color-04: false; // dropdown content border
-	$dropdown-color-05: false; // dropdown content background
+	$dropdown-color-04: null; // dropdown content border
+	$dropdown-color-05: null; // dropdown content background
 
 	// Configuration
 
@@ -45,10 +45,10 @@
 		}
 		.dropdown-button, .dropdown-content {
 			border: 1px solid transparent;
-			@if $dropdown-color-04 == false or $dropdown-color-01 == $dropdown-color-04 {
+			@if not $dropdown-color-04 or $dropdown-color-01 == $dropdown-color-04 {
 				border-color: $dropdown-color-01;
 			}
-			@if $dropdown-color-05 == false or $dropdown-color-02 == $dropdown-color-05 {
+			@if not $dropdown-color-05 or $dropdown-color-02 == $dropdown-color-05 {
 				background-color: $dropdown-color-02;
 			}
 		}
@@ -80,16 +80,16 @@
 					margin-left: auto;
 					order: 9999;
 					.icon path {
-						@include mixins.if-exists((stroke: $dropdown-color-03));
+						stroke: $dropdown-color-03;
 					}
 				}
 				.button-label {
-					@include mixins.if-exists((color: $dropdown-color-03));
+					color: $dropdown-color-03;
 				}
 			}
 		}
 		.dropdown-content {
-			@include mixins.position($type: absolute, $top: auto, $left: 0, $right: 0, $z: -1);
+			@include mixins.position($top: auto, $left: 0, $right: 0, $z: -1);
 			margin: $dropdown-content-gap 0 0 0;
 			opacity: 0;
 			visibility: hidden;
@@ -99,10 +99,10 @@
 				transform: $dropdown-transform-closed;
 			}
 			padding: $dropdown-spacing;
-			@if $dropdown-color-04 != false and $dropdown-color-01 != $dropdown-color-04 {
+			@if $dropdown-color-04 and $dropdown-color-01 != $dropdown-color-04 {
 				border-color: $dropdown-color-04;
 			}
-			@if $dropdown-color-05 != false and $dropdown-color-02 != $dropdown-color-05 {
+			@if $dropdown-color-05 and $dropdown-color-02 != $dropdown-color-05 {
 				background-color: $dropdown-color-05;
 			}
 		}

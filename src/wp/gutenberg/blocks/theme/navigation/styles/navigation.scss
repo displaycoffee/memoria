@@ -88,9 +88,7 @@
 				background-color: inherit;
 			}
 		}
-
 		// Buttons
-
 		.wp-block-navigation-submenu__toggle, .wp-block-navigation__responsive-container-open, .wp-block-navigation__responsive-container-close {
 			padding: 0;
 			background-color: transparent;
@@ -141,18 +139,16 @@
 				pointer-events: none;
 			}
 		}
-
 		// Submenus
 		// Note: dropdown.scss gives them the dropdown's border, background, and open / close transition
-
 		.dropdown > .dropdown-content {
-			@include mixins.position($type: absolute, $top: 100%, $left: 0, $right: auto);
+			@include mixins.position($top: 100%, $left: 0, $right: auto);
 			min-width: $navigation-submenu-width;
 			margin: $navigation-submenu-spacing 0 0 0;
 			&:before {
 				// Covers the gap above the submenu, so moving the pointer down to it keeps it open on hover
 				content: '';
-				@include mixins.position($type: absolute, $bottom: 100%, $left: 0, $right: 0);
+				@include mixins.position($bottom: 100%, $left: 0, $right: 0);
 				height: $navigation-submenu-spacing + $navigation-submenu-border-width;
 			}
 		}
@@ -168,15 +164,13 @@
 				justify-content: flex-start;
 				min-width: 1px;
 			}
-
 			// Nested submenus open to the right, lined up with their item
-
 			.dropdown > .dropdown-content {
 				top: -($navigation-submenu-padding + $navigation-submenu-border-width);
 				left: 100%;
 				margin: 0 0 0 ($navigation-submenu-padding + $navigation-submenu-border-width + $navigation-submenu-spacing);
 				&:before {
-					@include mixins.position($top: 0, $bottom: 0, $left: auto, $right: 100%);
+					@include mixins.position($type: null, $top: 0, $bottom: 0, $left: auto, $right: 100%);
 					width: $navigation-submenu-padding + $navigation-submenu-border-width + $navigation-submenu-spacing;
 					height: auto;
 				}
@@ -185,10 +179,8 @@
 				transform: rotate(-90deg);
 			}
 		}
-
 		// Open on hover (and on focus when there's no arrow to click), like WordPress
 		// Note: open on hover with an arrow only opens on focus from the arrow (dropdown.ts)
-
 		@media (hover: hover) {
 			.dropdown:not(.open-on-click):hover > .dropdown-content {
 				@include submenu-open;
@@ -197,9 +189,7 @@
 		.dropdown:not(.open-on-click, .open-on-hover-click):focus-within > .dropdown-content {
 			@include submenu-open;
 		}
-
 		// Overlay
-
 		.wp-block-navigation__responsive-container-open {
 			line-height: 0;
 			svg {

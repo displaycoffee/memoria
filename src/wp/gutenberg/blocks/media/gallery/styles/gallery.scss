@@ -89,7 +89,7 @@
 			position: relative;
 			margin: 0;
 			&:has(figcaption):before, figcaption {
-				@include mixins.position($type: absolute, $bottom: 0, $right: 0, $left: 0);
+				@include mixins.position($bottom: 0, $right: 0, $left: 0);
 				max-height: 100%;
 			}
 			&:has(figcaption):before {

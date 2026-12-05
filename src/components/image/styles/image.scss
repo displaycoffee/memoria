@@ -22,7 +22,7 @@
 		height: 0;
 		padding-bottom: 100%;
 		img {
-			@include mixins.position-fill(auto);
+			@include mixins.position-fill;
 		}
 	}
 	.image-wrapper-contain, .image-wrapper-fit {

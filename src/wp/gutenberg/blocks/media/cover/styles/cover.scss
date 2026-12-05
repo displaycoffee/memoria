@@ -24,7 +24,7 @@
 			background-color: inherit;
 		}
 		&.has-background-dim:not(.has-background-gradient):before, .wp-block-cover__background, .wp-block-cover__gradient-background {
-			@include mixins.position($type: absolute, $top: 0, $left: 0, $right: 0, $bottom: 0);
+			@include mixins.position($inset: 0);
 			opacity: 0.5;
 		}
 		@for $i from 1 through 10 {
@@ -89,7 +89,7 @@
 			color: inherit;
 		}
 		.wp-block-cover__image-background, video.wp-block-cover__video-background, .wp-block-cover__embed-background, .wp-block-cover__embed-background .wp-block-embed__wrapper {
-			@include mixins.position($type: absolute, $top: 0, $left: 0, $right: 0, $bottom: 0);
+			@include mixins.position($inset: 0);
 			margin: 0;
 			padding: 0;
 			@include mixins.sizing(100%, 100%);
@@ -107,7 +107,7 @@
 		.wp-block-cover__embed-background {
 			pointer-events: none;
 			iframe,	.wp-block-embed__wrapper iframe {
-				@include mixins.position($type: absolute, $top: 50%, $left: 50%);
+				@include mixins.position($top: 50%, $left: 50%);
 				@include mixins.sizing(100vw, 100vh);
 				min-width: 100%;
 				min-height: 100%;

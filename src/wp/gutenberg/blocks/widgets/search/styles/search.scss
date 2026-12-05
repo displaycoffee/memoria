@@ -16,7 +16,7 @@
 					padding-right: 110px;
 				}
 				.wp-block-search__button {
-					@include mixins.position($type: absolute, $top: 0, $right: 4px, $bottom: 0);
+					@include mixins.position($top: 0, $right: 4px, $bottom: 0);
 					margin: auto 0;
 					height: 27px;
 				}

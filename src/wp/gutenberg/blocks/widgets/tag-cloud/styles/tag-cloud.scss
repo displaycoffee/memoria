@@ -1,0 +1,41 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// WIDGETS - TAG CLOUD
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	.wp-block-tag-cloud {
+		&.aligncenter {
+			justify-content: center;
+			text-align: center;
+		}
+		a, span {
+			display: inline-block;
+		}
+		a {
+			margin-right: theme.$spacing-x1;
+		}
+		span {
+			margin-left: theme.$spacing-x1;
+			text-decoration: none;
+		}
+		.tag-link-count {
+			@include mixins.position($type: relative, $top: -1.5px);
+			font-size: 65%;
+		}
+	}
+	:where(.wp-block-tag-cloud.is-style-outline) {
+		@include mixins.flex-layout;
+		gap: theme.$spacing-x2;
+	}
+	:where(.wp-block-tag-cloud.is-style-outline a) {
+		border: 1px solid currentColor;
+		font-size: unset !important;
+		margin-right: 0 !important;
+		padding: theme.$spacing-x2 theme.$spacing-x4;
+		text-decoration: none !important;
+	}

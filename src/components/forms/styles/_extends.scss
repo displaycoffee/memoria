@@ -1,6 +1,6 @@
 // Local Sass modules
-@use '@displaycoffee/styles/functions';
-@use '@displaycoffee/styles/mixins';
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
 @use '_core/styles/_theme';
 
 //// FORMS - BUTTON
@@ -37,59 +37,172 @@
 
 	%buttons {
 		@include mixins.flex-layout((display: inline-flex, flex-flow: row nowrap, align-items: center, justify-content: center));
-		@include mixins.gap(theme.$spacing-x1);
+		gap: theme.$spacing-x1;
 		border: 0;
 	}
 	%button {
 		max-width: 100%;
-		@include mixins.if-exists((
-			padding: $forms-button-spacing,
-		));
-		@if $forms-button-border-width != false {
+		padding: $forms-button-spacing;
+		@if $forms-button-border-width {
 			border: $forms-button-border-width solid transparent;
 		}
 		height: $forms-button-height;
 		line-height: $forms-button-height;
 	}
 	%button-primary {
-		@include mixins.if-exists((
-			background-color: $forms-button-color-01,
-			border-color: $forms-button-color-02,
-			color: $forms-button-color-03,
-		));
+		background-color: $forms-button-color-01;
+		border-color: $forms-button-color-02;
+		color: $forms-button-color-03;
 		&:hover {
-			@include mixins.if-exists((
-				background-color: $forms-button-color-04,
-				border-color: $forms-button-color-05,
-				color: $forms-button-color-06,
-			));
+			background-color: $forms-button-color-04;
+			border-color: $forms-button-color-05;
+			color: $forms-button-color-06;
 		}
 	}
 	%button-secondary {
-		@include mixins.if-exists((
-			background-color: $forms-button-color-07,
-			border-color: $forms-button-color-08,
-			color: $forms-button-color-09,
-		));
+		background-color: $forms-button-color-07;
+		border-color: $forms-button-color-08;
+		color: $forms-button-color-09;
 		&:hover {
-			@include mixins.if-exists((
-				background-color: $forms-button-color-10,
-				border-color: $forms-button-color-11,
-				color: $forms-button-color-12,
-			));
+			background-color: $forms-button-color-10;
+			border-color: $forms-button-color-11;
+			color: $forms-button-color-12;
 		}
 	}
 	%button-tertiary {
-		@include mixins.if-exists((
-			background-color: $forms-button-color-13,
-			border-color: $forms-button-color-14,
-			color: $forms-button-color-15,
-		));
+		background-color: $forms-button-color-13;
+		border-color: $forms-button-color-14;
+		color: $forms-button-color-15;
 		&:hover {
-			@include mixins.if-exists((
-				background-color: $forms-button-color-16,
-				border-color: $forms-button-color-17,
-				color: $forms-button-color-18,
-			));
+			background-color: $forms-button-color-16;
+			border-color: $forms-button-color-17;
+			color: $forms-button-color-18;
 		}
 	}
+
+//// FORMS - INPUT
+//// --------------------------------------------------------------------------
+
+	// Colors
+
+	$forms-input-color-01: theme.$color-form-field-bg; // input background
+	$forms-input-color-02: theme.$color-form-field-border; // input border
+	$forms-input-color-03: theme.$color-form-field-body; // input color
+
+	// Configuration
+	
+	$forms-input-spacing: 0 theme.$spacing-x2; // input spacing
+	$forms-input-height: 35px; // input height
+	$forms-input-border-width: 1px; // input border width
+	$forms-input-color-type-size: 30px; // size of color input
+
+	// Style block
+
+	%input-freeform {
+		@include mixins.sizing(100%, $forms-input-height);
+		padding: $forms-input-spacing;
+		background-color: $forms-input-color-01;
+		color: $forms-input-color-03;
+		@if $forms-input-border-width and $forms-input-color-02 {
+			border: $forms-input-border-width solid $forms-input-color-02;
+		}
+		@if $forms-input-color-03 {
+			@include mixins.placeholder {
+				color: color-mix(in srgb, #{$forms-input-color-03} 50%, transparent);
+			}
+		}
+	}
+	%input-color {
+		@include mixins.sizing($forms-input-color-type-size, $forms-input-color-type-size);
+		background-color: $forms-input-color-01;
+		border: 0;
+		cursor: pointer;
+	}
+
+//// FORMS - REQUIRED
+//// --------------------------------------------------------------------------
+
+	// Colors
+
+	$forms-required-color-01: theme.$color-required; // required color
+
+	// Configuration
+	
+	$forms-required-spacing: 0 0 0 calc(theme.$spacing-x1 / 2); // required spacing
+
+	// Style block
+
+	%form-required {
+		color: $forms-required-color-01;
+		padding: $forms-required-spacing;
+	}
+
+//// FORMS - SELECT
+//// --------------------------------------------------------------------------
+
+	// Colors
+
+	$forms-select-color-01: theme.$color-form-field-bg; // select background
+	$forms-select-color-02: theme.$color-form-field-border; // select border
+	$forms-select-color-03: theme.$color-form-field-body; // select color
+
+	// Configuration
+	
+	$forms-select-spacing: 0 theme.$spacing-x8 0 theme.$spacing-x2; // select spacing
+	$forms-select-height: 35px; // select height
+	$forms-select-border-width: 1px; // select border width
+
+	// Style block
+
+	%select-color {
+		color: $forms-select-color-03;
+	}
+	%select {
+		@include mixins.sizing(100%, $forms-select-height);
+		appearance: none;
+		padding: $forms-select-spacing;
+		background-color: $forms-select-color-01;
+		@if $forms-select-border-width and $forms-select-color-02 {
+			border: $forms-select-border-width solid $forms-select-color-02;
+		}
+	}
+	%select-wrapper {
+		position: relative;
+		.icon-wrapper {
+			@include mixins.position($top: 0, $bottom: 0, $right: theme.$spacing-x2);
+			margin: auto 0;
+		}
+	}
+
+//// FORMS - TEXTAREA
+//// --------------------------------------------------------------------------
+
+	// Colors
+
+	$forms-textarea-color-01: theme.$color-form-field-bg; // textarea background
+	$forms-textarea-color-02: theme.$color-form-field-border; // textarea border
+	$forms-textarea-color-03: theme.$color-form-field-body; // textarea color
+
+	// Configuration
+	
+	$forms-textarea-spacing: theme.$spacing-x2; // textarea spacing
+	$forms-textarea-min-height: 150px; // textarea min-height
+	$forms-textarea-border-width: 1px; // textarea border width
+
+	// Style block
+
+	%textarea {
+		@include mixins.sizing(100%, auto);
+		min-height: $forms-textarea-min-height;
+		padding: $forms-textarea-spacing;
+		background-color: $forms-textarea-color-01;
+		color: $forms-textarea-color-03;
+		@if $forms-textarea-border-width and $forms-textarea-color-02 {
+			border: $forms-textarea-border-width solid $forms-textarea-color-02;
+		}
+		@if $forms-textarea-color-03 {
+			@include mixins.placeholder {
+				color: color-mix(in srgb, #{$forms-textarea-color-03} 50%, transparent);
+			}
+		}
+	}	

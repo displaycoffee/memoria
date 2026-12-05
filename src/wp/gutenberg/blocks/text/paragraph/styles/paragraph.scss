@@ -1,0 +1,32 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// TEXT - PARAGRAPH
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	p, .wp-block-paragraph {
+		&.has-drop-cap {
+			&:not(:focus):first-letter {
+				float: left;
+				margin: theme.$spacing-x1 theme.$spacing-x4 theme.$spacing-x4 -#{theme.$spacing-x1};
+				font-size: functions.em(80px, em, theme.$font-size-global);
+				font-weight: normal;
+				font-style: normal;
+				line-height: 0.68;
+				text-transform: uppercase;
+			}
+			&.has-background {
+				overflow: hidden;
+			}
+			& + * {
+				clear: left;
+			}
+		}
+	}
+	:where(p.has-text-color:not(.has-link-color)) a {
+		color: inherit;
+	}

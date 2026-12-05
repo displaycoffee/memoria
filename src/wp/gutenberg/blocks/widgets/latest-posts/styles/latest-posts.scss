@@ -1,0 +1,102 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// WIDGETS - LATEST POSTS
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	.wp-block-latest-posts {
+		&.alignleft {
+			margin-right: theme.$spacing-x4;
+		}
+		&.alignright {
+			margin-left: theme.$spacing-x4;
+		}
+		&.wp-block-latest-posts__list {
+			&, ul, li {
+				list-style: none;
+			}
+			&, ul {
+				padding: 0;
+			}
+			li {
+				margin: 0 0 theme.$spacing-x4 0;
+				overflow-wrap: break-word;
+				overflow: visible;
+				&:last-child {
+					margin-bottom: 0;
+				}
+				&:has(.wp-block-latest-posts__featured-image.alignleft, .wp-block-latest-posts__featured-image.alignright) {
+					@include mixins.clearfix('&');
+					.wp-block-latest-posts__featured-image {
+						@include mixins.position($type: relative, $top: 2px);
+					}
+				}
+				&:has(.wp-block-latest-posts__post-full-content) {
+					.wp-block-latest-posts__post-title {
+						display: block;
+						margin: 0 0 theme.$spacing-x4 0;
+					}
+				}
+				.wp-block-latest-posts__featured-image {
+					margin: 0 0 theme.$spacing-x2 0;
+					a {
+						display: inline-block;
+					}
+					&.alignleft {
+						margin-bottom: 0;
+						margin-right: theme.$spacing-x4;
+						float: left;
+					}
+					&.alignright {
+						margin-bottom: 0;
+						margin-left: theme.$spacing-x4;
+						float: right;
+					}
+					&.aligncenter {
+						text-align: center;
+						img {
+							margin-left: auto;
+							margin-right: auto;							
+						}
+					}
+				}
+				.wp-block-latest-posts__post-author, time {
+					font-size: inherit;
+					display: inline;
+				}
+				.wp-block-latest-posts__post-author:before {
+					content: ' ';
+				}
+				time:before {
+					content: ' - ';
+				}
+				.wp-block-latest-posts__post-excerpt {
+					margin: theme.$spacing-x2 0 0 0;
+				}
+			}
+		}
+		&.is-grid:not(.is-layout-grid) {
+			@include mixins.flex-layout;
+			gap: theme.$spacing-x4;
+			li {
+				width: 100%;
+				margin: 0;
+			}
+		}
+		@include mixins.respond(theme.$breakpoint-sm) {
+			@for $i from 2 through 6 {
+				&.columns-#{$i}:not(.is-layout-grid) li {
+					@include mixins.gap-width(theme.$spacing-x4, $i);
+				}
+			}
+		}
+	}
+	@include mixins.respond(theme.$breakpoint-sm - 1, 'max-width') {
+		.wp-block-latest-posts-is-layout-grid[class*='columns-']:not(.has-native-responsive-grid) {
+			grid-template-columns: 1fr;
+		}
+	}

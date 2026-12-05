@@ -1,0 +1,147 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// EMBED - COMMON
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	.wp-block[data-align='left'] > [data-type='core/embed'], .wp-block[data-align='right'] > [data-type='core/embed'], 
+	.wp-block-embed.alignleft, .wp-block-embed.alignright {
+		width: 100%;
+		max-width: 360px;
+		.wp-block-embed__wrapper {
+			min-width: 280px;
+		}
+	}
+	:where(.wp-block-cover .wp-block-embed) {
+		min-width: 320px;
+		min-height: 240px;
+	}
+	.wp-block-group.is-layout-flex .wp-block-embed {
+		flex: 1 1 0%;
+	}
+	:where(.wp-block-group.is-layout-flex .wp-block-embed) {
+		min-width: 0;
+	}
+	.wp-block-embed {
+		overflow-wrap: break-word;
+		.wp-block-embed__wrapper {
+			position: relative;
+		}
+		iframe {
+			max-width: 100%;
+		}
+	}
+	// Note: :is() matches memoria's entry content, plus the editor's root block list (.is-root-container), and keeps a single class's specificity
+	:is(.wp-embed-responsive, .entry-content, .is-root-container) {
+		.wp-has-aspect-ratio {
+			.wp-block-embed__wrapper:before {
+				content: '';
+				display: block;
+				padding-top: 50%;
+			}
+			iframe {
+				@include mixins.position($inset: 0);
+				@include mixins.sizing(100%, 100%);
+			}
+		}
+		.wp-embed-aspect-21-9 .wp-block-embed__wrapper:before {
+			padding-top: 42.85%;
+		}
+		.wp-embed-aspect-18-9 .wp-block-embed__wrapper:before {
+			padding-top: 50%;
+		}
+		.wp-embed-aspect-16-9 .wp-block-embed__wrapper:before {
+			padding-top: 56.25%;
+		}
+		.wp-embed-aspect-4-3 .wp-block-embed__wrapper:before {
+			padding-top: 75%;
+		}
+		.wp-embed-aspect-1-1 .wp-block-embed__wrapper:before {
+			padding-top: 100%;
+		}
+		.wp-embed-aspect-9-16 .wp-block-embed__wrapper:before {
+			padding-top: 177.77%;
+		}
+		.wp-embed-aspect-1-2 .wp-block-embed__wrapper:before {
+			padding-top: 200%;
+		}
+	}
+
+//// EMBED - BORDER
+//// --------------------------------------------------------------------------
+
+	// Configuration
+
+	$embed-wrapper-selector: '.wp-block-embed__wrapper:not(:has(.twitter-tweet)), .wp-block-embed__wrapper:has(.twitter-tweet) .twitter-tweet'; // selector for embed wrapper
+
+	// Style block
+
+	:where(.entry-content) {
+		.wp-block-embed-pinterest, .wp-block-embed-scribd, .wp-block-embed-speaker-deck, .wp-block-embed-tumblr, .wp-block-embed-twitter, .wp-block-embed-x {
+			#{$embed-wrapper-selector} {
+				position: relative;
+				display: inline-block;
+				line-height: 0;
+				&, &:after, iframe {
+					overflow: hidden;	
+				}	
+				&:after {
+					pointer-events: none;
+					content: '';
+					display: block;
+					@include mixins.position-fill;
+					border: 1px solid theme.$color-border;
+				}
+				// Fill the width where inline-block would collapse: embeds with an aspect ratio (the iframe is absolute and the ratio's :before has no width of its own)
+				// Note: :where() keeps the specificity, so this wins over the display above by coming after it
+				&:where(.wp-has-aspect-ratio *) {
+					display: block;
+				}
+			}
+		}
+		.wp-block-embed-pinterest, .wp-block-embed-tumblr {
+			#{$embed-wrapper-selector} {
+				&:after {
+					border-color: rgba(0, 0, 0, 0.1);
+				}
+			}
+		}
+		.wp-block-embed-pinterest {
+			#{$embed-wrapper-selector} {
+				&, &:after, iframe {
+					border-radius: 18px;
+				}
+			}
+		}
+		.wp-block-embed-scribd {
+			#{$embed-wrapper-selector} {
+				&:after {
+					border-color: #dedede;
+				}
+			}
+		}
+		.wp-block-embed-speaker-deck {
+			#{$embed-wrapper-selector} {
+				&, &:after, iframe {
+					border-radius: 10px;
+				}
+				&:after {
+					border-color: rgba(0, 0, 0, 0.5);
+				}
+			}
+		}
+		.wp-block-embed-twitter, .wp-block-embed-x {
+			#{$embed-wrapper-selector} {
+				&, &:after, iframe {
+					border-radius: 14px;
+				}
+				&:after {
+					border-color: #cfd9de;
+				}
+			}
+		}
+	}

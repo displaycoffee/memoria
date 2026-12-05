@@ -1,0 +1,11 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// WIDGETS - CUSTOM HTML
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	// Note: there's no wrapper block for "Custom HTML", so nothing to style.

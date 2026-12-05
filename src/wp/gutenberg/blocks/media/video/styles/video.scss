@@ -1,0 +1,24 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// MEDIA - VIDEO
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	.wp-block-video {
+		&.aligncenter {
+			text-align: center;
+		}
+		video {
+			@include mixins.sizing(100%, auto);
+			vertical-align: middle;
+		}
+		@supports (position: sticky) {
+			[poster] {
+				object-fit: cover;
+			}
+		}
+	}

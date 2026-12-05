@@ -1,0 +1,45 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// WIDGETS - CALENDAR
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	.wp-block-calendar {
+		text-align: center;
+		caption {
+			background-color: inherit;
+			padding: theme.$spacing-x2;
+		}
+		table {
+			width: 100%;
+			&.has-background th {
+				background-color: inherit;
+			}
+			&.has-text-color th {
+				color: inherit;
+			}
+		}
+		th,	td {
+			padding: theme.$spacing-x1;
+			border: 1px solid;
+		}
+		th {
+			font-weight: theme.$font-weight-body;
+		}
+		nav {
+			margin: theme.$spacing-x2 0 0 0;
+		}
+		:where(table:not(.has-text-color)) {
+			color: theme.$color-body;
+			th,	td {
+				border-color: theme.$color-border;
+			}
+		}
+	}
+	:where(.wp-block-calendar table:not(.has-background) th) {
+		background: color-mix(in srgb, theme.$color-bg 60%, theme.$color-black);
+	}

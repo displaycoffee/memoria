@@ -1,0 +1,23 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// WIDGETS - PAGE LIST
+//// --------------------------------------------------------------------------
+
+	// Style block
+	
+	.wp-block-page-list {
+		max-width: 100%;
+		padding: 0;
+		ul, li {
+			list-style: none;
+		}
+		li {
+			margin: 0 0 theme.$spacing-x1 0;
+			&:last-child {
+				margin-bottom: 0;
+			}
+		}
+	}

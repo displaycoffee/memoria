@@ -1,6 +1,6 @@
 // Local Sass modules
-@use '@displaycoffee/styles/functions';
-@use '@displaycoffee/styles/mixins';
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
 @use '_core/styles/_theme';
 
 //// SEARCH FORM
@@ -10,17 +10,17 @@
 
 	.search-form {
 		&, .form-field, .form-field-search-within .form-field-control {
-			@include mixins.gap(theme.$spacing-x2);
+			gap: theme.$spacing-x2;
 		}
 		.form-field {
-			@include mixins.flex;
+			flex: 1 1 0%;
 			.form-field-label {
 				width: auto;
 				top: 6px;
 			}
 		}
 		.form-field-search-within {
-			@include mixins.flex(1 1 100%);
+			flex: 1 1 100%;
 			order: 99;
 			.form-field-control {
 				@include mixins.flex-layout((flex-flow: row nowrap, align-items: center));
@@ -30,13 +30,13 @@
 			}
 		}
 		.form-actions {
-			@include mixins.flex(0 1 auto);
+			flex: 0 1 auto;
 		}
 	}
 	@include mixins.respond(theme.$breakpoint-sm) {
 		.search-form {
 			.form-field-search-within .form-field-control {
-				@include mixins.flex-parent(justify-content, right);
+				justify-content: right;
 			}
 		}
 	}

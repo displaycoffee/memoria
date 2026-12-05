@@ -1,5 +1,5 @@
 /* Packages */
-import { utils as utilsShared, utilsBrowser as utilsBrowserShared } from '@displaycoffee/scripts/utils';
+import { utils as utilsShared, utilsBrowser as utilsBrowserShared } from '@displaycoffee/memoria/utils';
 
 /* Cache of WordPress requests, so data every page needs (site, theme options, menus) is only fetched once per build */
 /* Note: entries are kept for the life of the process, so revisit this if pages ever render on demand in production */
@@ -39,7 +39,7 @@ const fetchWordPress = async <T>({ url, query, variables = {} }: GraphQLParamsTy
 	}
 };
 
-/* Utils from @displaycoffee/scripts, plus any custom scripts for this project */
+/* Utils from @displaycoffee/memoria (common), plus any custom scripts for this project */
 export const utils: UtilsType = {
 	...utilsShared,
 	fetch<T = unknown>(params: GraphQLParamsType): Promise<T> {

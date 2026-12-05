@@ -1,0 +1,13 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// EMBED - ISSUU
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	.wp-block-embed-issuu {
+		.wp-block-embed__wrapper {}
+	}

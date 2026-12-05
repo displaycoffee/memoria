@@ -1,7 +1,7 @@
 /* Packages */
 import basicSsl from '@vitejs/plugin-basic-ssl';
 import Icons from 'unplugin-icons/vite';
-import { cssTarget, tokensWatch } from '@displaycoffee/burmecia/vite';
+import { assetFileNames, chunkFileNames, cssTarget, entryFileNames, tokensWatch } from '@displaycoffee/memoria/vite';
 
 export const viteUtils = {
 	plugins: [
@@ -12,19 +12,8 @@ export const viteUtils = {
 			jsx: 'react',
 		}),
 	],
-	assetFileNames: (file) => {
-		if (file.name.includes('.css')) {
-			const stem = file.name == 'index.css' ? `` : `.${file.name.toLowerCase().replace(/\.css$/, '')}`;
-			return `assets/[ext]/styles${stem}.[hash].css`;
-		} else {
-			return `assets/[ext]/[name].[hash].[ext]`;
-		}
-	},
-	chunkFileNames: (file) => {
-		return `assets/js/bundle.${file.name.toLowerCase()}.[hash].js`;
-	},
+	assetFileNames,
+	chunkFileNames,
 	cssTarget,
-	entryFileNames: () => {
-		return `assets/js/bundle.[hash].js`;
-	},
+	entryFileNames,
 };

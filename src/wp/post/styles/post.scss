@@ -1,6 +1,6 @@
 // Local Sass modules
-@use '@displaycoffee/styles/functions';
-@use '@displaycoffee/styles/mixins';
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
 @use '_core/styles/_theme';
 
 //// POST NAVIGATION
@@ -13,7 +13,7 @@
 			.post-navigation-list-item {
 				width: 50%;
 				a {
-					@include mixins.gap(theme.$spacing-x1);
+					gap: theme.$spacing-x1;
 					.post-navigation-list-item-title {
 						margin-left: -#{theme.$spacing-x1};
 					}
@@ -23,7 +23,7 @@
 				}
 			}
 			.post-navigation-list-item-next a {
-				@include mixins.flex-parent(justify-content, flex-end);
+				justify-content: flex-end;
 			}
 		}
 	}

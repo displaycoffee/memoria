@@ -1,0 +1,64 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// WIDGETS - SEARCH
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	.wp-block-search {
+		&.wp-block-search__button-inside {
+			.wp-block-search__inside-wrapper {
+				position: relative;
+				.wp-block-search__input {
+					padding-right: 110px;
+				}
+				.wp-block-search__button {
+					@include mixins.position($top: 0, $right: 4px, $bottom: 0);
+					margin: auto 0;
+					height: 27px;
+				}
+			}
+		}
+		&.wp-block-search__button-only {
+			.wp-block-search__input {
+				transition-duration: 600ms;
+			}
+		}
+		&.wp-block-search__searchfield-hidden {
+			overflow: hidden;
+			&:focus-within {
+				&, .wp-block-search__inside-wrapper {
+					overflow: visible;
+				}
+			}
+			.wp-block-search__inside-wrapper {
+				overflow: hidden;
+				gap: 0;
+				.wp-block-search__input {
+					width: 0 !important;
+					min-width: 0 !important;
+					padding-left: 0 !important;
+					padding-right: 0 !important;
+					border-left-width: 0 !important;
+					border-right-width: 0 !important;
+					flex-grow: 0;
+					flex-basis: 0;
+					margin: 0;
+				}
+			}
+		}
+		.wp-block-search__label {
+			display: inline-block;
+			margin: 0 0 theme.$spacing-x1 0;
+		}
+		.wp-block-search__inside-wrapper {
+			gap: theme.$spacing-x2;
+			.block-editor-rich-text__editable.wp-block-search__button {
+				flex: 0 1 auto;
+				margin-left: 0;
+			}
+		}
+	}

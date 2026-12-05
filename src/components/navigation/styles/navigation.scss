@@ -1,6 +1,6 @@
 // Local Sass modules
-@use '@displaycoffee/styles/functions';
-@use '@displaycoffee/styles/mixins';
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
 @use '_core/styles/_theme';
 
 //// NAVIGATION
@@ -12,7 +12,7 @@
 		.navigation-list {
 			&.navigation-list-horizontal {
 				@include mixins.flex-layout((align-items: center));
-				@include mixins.gap(theme.$spacing-x4);
+				gap: theme.$spacing-x4;
 			}
 			&.navigation-list-vertical {
 				.navigation-list-item {
@@ -26,7 +26,7 @@
 				&:has(.dropdown) {
 					position: relative;
 					@include mixins.flex-layout((flex-flow: row nowrap, align-items: center));
-					@include mixins.gap(theme.$spacing-x1);
+					gap: theme.$spacing-x1;
 					.dropdown {
 						position: static;
 						.dropdown-button {

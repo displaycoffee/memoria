@@ -1,0 +1,15 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// WIDGETS - ARCHIVES
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	// Note: list styles are from wp/gutenberg/common/blocks/styles/blocks.scss, and dropdown styles are from wp/gutenberg/common/forms/styles/forms.scss.
+
+	.wp-block-archives {}
+	.wp-block-archives-list {}
+	.wp-block-archives-dropdown {}

@@ -1,0 +1,67 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// WIDGETS - RSS
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	.wp-block-rss {
+		&, ul, li {
+			list-style: none;
+		}
+		&, ul {
+			padding: 0;
+		}
+		&.alignleft {
+			margin-right: theme.$spacing-x4;
+		}
+		&.alignright {
+			margin-left: theme.$spacing-x4;
+		}
+		&:not(.is-grid) {
+			&.has-dates, &.has-authors {
+				.wp-block-rss__item {
+					.wp-block-rss__item-title {
+						display: inline;
+						&:after {
+							content: ' - ';
+						}
+					}
+				}
+			}
+		}
+		&.is-grid {
+			@include mixins.flex-layout;
+			gap: theme.$spacing-x4;
+			.wp-block-rss__item {
+				width: 100%;
+				margin: 0;
+				.wp-block-rss__item-title {
+					margin: 0 0 theme.$spacing-x2 0;
+				}
+			}
+		}
+		@include mixins.respond(theme.$breakpoint-sm) {
+			@for $i from 2 through 6 {
+				&.columns-#{$i} .wp-block-rss__item {
+					@include mixins.gap-width(theme.$spacing-x4, $i);
+				}
+			}
+		}
+		.wp-block-rss__item {
+			margin: 0 0 theme.$spacing-x4 0;
+			&:last-child {
+				margin-bottom: 0;
+			}
+			.wp-block-rss__item-author, time {
+				font-size: inherit;
+				display: inline;
+			}
+			.wp-block-rss__item-excerpt {
+				margin: theme.$spacing-x2 0 0 0;
+			}
+		}
+	}

@@ -1,0 +1,13 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// DESIGN - GROUP
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	:where(.wp-block-group.wp-block-group-is-layout-constrained) {
+		position: relative;
+	}

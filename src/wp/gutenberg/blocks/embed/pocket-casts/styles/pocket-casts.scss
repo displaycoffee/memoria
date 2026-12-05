@@ -1,0 +1,13 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// EMBED - POCKET CASTS
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	.wp-block-embed-pocket-casts {
+		.wp-block-embed__wrapper {}
+	}

@@ -1,0 +1,15 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// THEME - READ MORE
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	// Note: _typography leaves it out of the link underline, so a text decoration set in the editor still applies
+	.wp-block-read-more {
+		display: block;
+		width: fit-content;
+	}

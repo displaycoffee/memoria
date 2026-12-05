@@ -1,0 +1,11 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// THEME - COMMENTS LINK
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	.wp-block-post-comments-link {}

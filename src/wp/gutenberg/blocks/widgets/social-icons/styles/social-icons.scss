@@ -1,0 +1,125 @@
+// Built-in Sass modules
+@use 'sass:meta';
+
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// WIDGETS - SOCIAL ICONS
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	.wp-block-social-links {
+		padding-left: 0;
+		padding-right: 0;
+		text-indent: 0;
+		margin-left: 0;
+		background: none;
+		&, li {
+			list-style: none;
+		}
+		&.has-small-icon-size {
+			font-size: theme.$icon-md;
+			.wp-social-link svg {
+				@include mixins.sizing(theme.$icon-md, theme.$icon-md);
+			}
+		}
+		&, &.has-normal-icon-size {
+			font-size: theme.$icon-xl;
+			.wp-social-link svg {
+				@include mixins.sizing(theme.$icon-xl, theme.$icon-xl);
+			}
+		}
+		&.has-large-icon-size {
+			font-size: 36px;
+			.wp-social-link svg {
+				@include mixins.sizing(36px, 36px);
+			}
+		}
+		&.has-huge-icon-size {
+			font-size: 48px;
+			.wp-social-link svg {
+				@include mixins.sizing(48px, 48px);
+			}
+		}
+		&.aligncenter {
+			display: flex;
+			justify-content: center;
+		}
+		&.alignright {
+			justify-content: flex-end;
+		}
+		&.is-style-pill-shape {
+			.wp-social-link {
+				width: auto;
+			}
+		}
+		&:not(.has-icon-color):not(.has-icon-background-color) {
+			.wp-social-link-snapchat {
+				.wp-block-social-link-label {
+					color: theme.$color-black;
+				}
+			}
+		}
+		.wp-social-link {
+			display: block;
+			height: auto;
+			border-radius: 9999px;
+			@media not (prefers-reduced-motion) {
+				transition: transform 0.1s ease;
+			}
+			&:hover {
+				transform: scale(1.1);
+			}
+			&.wp-block-social-link {
+				display: inline-block;
+				margin: 0;
+				padding: 0;
+				.wp-block-social-link-anchor {
+					&, &:hover, &:active, &:visited, svg {
+						color: currentColor;
+						fill: currentColor;
+					}
+				}
+			}
+			a {
+				@include mixins.flex-layout((align-items: center));
+				line-height: 0;
+				&, &:hover {
+					text-decoration: none;
+					border-bottom: 0;
+					box-shadow: none;
+				}
+			}
+			span:not(.screen-reader-text) {
+				margin-left: theme.$spacing-x1;
+				margin-right: theme.$spacing-x1;
+				font-size: functions.em(12px, rem);
+			}
+		}
+	}
+	:where(.wp-block-social-links:not(.is-style-logos-only)) {
+		@include meta.load-css('./_social-icons-with-bg');
+	}
+	:where(.wp-block-social-links.is-style-logos-only) {
+		.wp-social-link {
+			background: none;
+		}
+		@include meta.load-css('./_social-icons-without-bg');
+	}
+	.wp-block-social-links.is-style-logos-only .wp-social-link svg {
+		// Note: outside :where() so it beats the icon sizes above (same specificity, but later), making logos 1.25x the icon size like WordPress
+		@include mixins.sizing(1.25em, 1.25em);
+	}
+	:where(.wp-block-social-links .wp-social-link a) {
+		padding: theme.$spacing-x1;
+	}
+	:where(.wp-block-social-links.is-style-logos-only .wp-social-link a) {
+		padding: 0;
+	}
+	:where(.wp-block-social-links.is-style-pill-shape .wp-social-link a) {
+		padding-left: theme.$spacing-x3;
+		padding-right: theme.$spacing-x3;
+	}

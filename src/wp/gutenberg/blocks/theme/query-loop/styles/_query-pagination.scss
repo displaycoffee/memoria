@@ -1,0 +1,23 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// THEME - QUERY PAGINATION
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	// Note: core/comments-pagination and core/query-pagination share the same class structure.
+	// Main styles are from wp/gutenberg/common/blocks/styles/blocks.scss.
+
+	.wp-block-query-pagination {
+		&.is-content-justification-space-between {
+			& > .wp-block-query-pagination-previous:first-child {
+				margin-inline-end: auto;
+			}
+			& > .wp-block-query-pagination-next:last-of-type {
+				margin-inline-start: auto;
+			}
+		}
+	}

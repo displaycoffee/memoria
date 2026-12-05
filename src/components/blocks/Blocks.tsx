@@ -3,7 +3,7 @@ import './styles/blocks.scss';
 
 /* Scripts */
 import type { LinkExternalProps, ListProps, SectionProps } from './scripts/blocks-types';
-import { useFormattedId } from '@displaycoffee/scripts/hooks';
+import { useFormattedId } from '@displaycoffee/memoria/hooks';
 import { context } from '@/context/scripts/context';
 
 /* Components */

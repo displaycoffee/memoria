@@ -1,0 +1,13 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// DESIGN - SPACER
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	.wp-block-spacer {
+		clear: both;
+	}

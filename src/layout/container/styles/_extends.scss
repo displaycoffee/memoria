@@ -1,7 +1,24 @@
 // Local Sass modules
-@use '@displaycoffee/styles/functions';
-@use '@displaycoffee/styles/mixins';
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
 @use '_core/styles/_theme';
+
+//// HELPERS
+//// --------------------------------------------------------------------------
+
+	// Colors
+
+	$base-helpers-color-01: theme.$color-scrollbar-bg; // scrollbar background
+	$base-helpers-color-02: theme.$color-scrollbar-foreground; // scrollbar foreground
+
+	// Configuration
+
+	$base-helpers-scrollbar-width: 6px; // width of scrollbar
+	$base-helpers-scrollbar-height: 6px; // height of scrollbar
+
+	%scrollbar {
+		@include mixins.scrollbar('&', $base-helpers-scrollbar-width, $base-helpers-scrollbar-height, $base-helpers-color-01, $base-helpers-color-02);
+	}	
 
 //// LAYOUT - FLEX
 //// --------------------------------------------------------------------------
@@ -15,11 +32,11 @@
 		@include mixins.flex-layout((flex-flow: row nowrap));
 	}
 	%flex-align-content-center {
-		@include mixins.flex-parent(align-content, center);
+		align-content: center;
 	}
 	%flex-align-items-center {
-		@include mixins.flex-parent(align-items, center);
+		align-items: center;
 	}
 	%flex-justify-content-center {
-		@include mixins.flex-parent(justify-content, center);
+		justify-content: center;
 	}

@@ -1,0 +1,11 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// TEXT - HEADING
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	h1, h2, h3, h4, h5, h6, .wp-block-heading {}

@@ -1,6 +1,6 @@
 // Local Sass modules
-@use '@displaycoffee/styles/functions';
-@use '@displaycoffee/styles/mixins';
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
 @use '_core/styles/_theme';
 
 //// GENERAL TEXT ELEMENTS
@@ -74,7 +74,7 @@
 
 	@mixin link-default {
 		@if $link-has-underline-offset == true {
-			@if $link-has-underline == true and theme.$color-link-underline != false {
+			@if $link-has-underline == true and theme.$color-link-underline {
 				@include mixins.text-decoration(1px, 5px, theme.$color-link-underline);
 			} @else {
 				text-decoration: none;
@@ -86,7 +86,7 @@
 	}
 	@mixin link-hover {
 		@if $link-has-underline-offset == true {
-			@if $link-has-underline-hover == true and theme.$color-link-underline-hover != false {
+			@if $link-has-underline-hover == true and theme.$color-link-underline-hover {
 				@include mixins.text-decoration(1px, 5px, theme.$color-link-underline-hover);
 			} @else {
 				text-decoration: none;
@@ -102,12 +102,12 @@
 	a, .a {
 		& {
 			color: theme.$color-link;
-			@include mixins.transition($link-transition);
+			transition: $link-transition;
 			&:active, &:hover {
 				color: theme.$color-link-hover;
 			}
 		}
-		&:not(.no-decoration, .wp-block-button__link, .wp-block-file__button) {
+		&:not(.no-decoration, .wp-block-button__link, .wp-block-file__button, .wp-block-navigation-item__content, .wp-block-read-more) {
 			&:not(:has(.button-label)) {
 				@include link-default;
 				&:active, &:hover {
@@ -132,13 +132,11 @@
 
 	// Style block
 
-	h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+	h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .wp-block-query-total, .wp-block-calendar caption {
 		font-family: theme.$font-family-header;
 		font-weight: theme.$font-weight-header;
-		@include mixins.if-exists((
-			font-style: theme.$font-style-header,
-			text-transform: theme.$font-transform-header
-		));
+		font-style: theme.$font-style-header;
+		text-transform: theme.$font-transform-header;
 		color: theme.$color-header;
 		a, .a {
 			color: inherit;
@@ -163,7 +161,7 @@
 	h3, .h3, .has-h-3-font-size {
 		font-size: functions.em(26px, rem);
 	}
-	h4, .h4, .has-h-4-font-size {
+	h4, .h4, .has-h-4-font-size, .wp-block-query-total, .wp-block-calendar caption {
 		font-size: functions.em(22px, rem);
 	}
 	h5, h6, .h5, .h6, .has-h-5-font-size, .has-h-6-font-size {

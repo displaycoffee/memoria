@@ -1,6 +1,6 @@
 // Local Sass modules
-@use '@displaycoffee/styles/functions';
-@use '@displaycoffee/styles/mixins';
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
 @use '_core/styles/_theme';
 
 //// DROPDOWN
@@ -11,8 +11,8 @@
 	$dropdown-color-01: theme.$color-border; // dropdown button border
 	$dropdown-color-02: theme.$color-bg; // dropdown button background
 	$dropdown-color-03: theme.$color-body; // dropdown button label
-	$dropdown-color-04: false; // dropdown content border
-	$dropdown-color-05: false; // dropdown content background
+	$dropdown-color-04: null; // dropdown content border
+	$dropdown-color-05: null; // dropdown content background
 
 	// Configuration
 
@@ -29,13 +29,14 @@
 	.dropdown {
 		position: relative;
 		&.dropdown-expanded {
-			.dropdown-button {
+			// Note: child combinators, so an expanded dropdown doesn't also open the dropdowns nested in its content (e.g. a navigation block's submenus)
+			& > .dropdown-button {
 				.dropdown-button-toggle .icon-wrapper {
-					@include mixins.transform(rotate(180deg));
+					transform: rotate(180deg);
 				}
 			}
-			.dropdown-content {
-				@include mixins.transition($dropdown-transition-open);
+			& > .dropdown-content {
+				transition: $dropdown-transition-open;
 				z-index: 1;
 				opacity: 1;
 				visibility: visible;
@@ -44,17 +45,17 @@
 		}
 		.dropdown-button, .dropdown-content {
 			border: 1px solid transparent;
-			@if $dropdown-color-04 == false or $dropdown-color-01 == $dropdown-color-04 {
+			@if not $dropdown-color-04 or $dropdown-color-01 == $dropdown-color-04 {
 				border-color: $dropdown-color-01;
 			}
-			@if $dropdown-color-05 == false or $dropdown-color-02 == $dropdown-color-05 {
+			@if not $dropdown-color-05 or $dropdown-color-02 == $dropdown-color-05 {
 				background-color: $dropdown-color-02;
 			}
 		}
 		.dropdown-button {
 			height: $dropdown-height;
 			line-height: $dropdown-height;
-			@include mixins.gap($dropdown-spacing);
+			gap: $dropdown-spacing;
 			padding: 0 $dropdown-spacing;
 			@if $dropdown-color-01 != $dropdown-color-04 {
 				border-color: $dropdown-color-01;
@@ -70,38 +71,38 @@
 				min-width: 1px;
 			}
 			a {
-				@include mixins.flex(0 1 auto);
+				flex: 0 1 auto;
 			}
 			.dropdown-button-toggle {
-				@include mixins.flex;
+				flex: 1 1 0%;
 				.icon-wrapper {
-					@include mixins.transition(transform ease $dropdown-duration);
+					transition: transform ease $dropdown-duration;
 					margin-left: auto;
 					order: 9999;
 					.icon path {
-						@include mixins.if-exists((stroke: $dropdown-color-03));
+						stroke: $dropdown-color-03;
 					}
 				}
 				.button-label {
-					@include mixins.if-exists((color: $dropdown-color-03));
+					color: $dropdown-color-03;
 				}
 			}
 		}
 		.dropdown-content {
-			@include mixins.position($type: absolute, $top: auto, $left: 0, $right: 0, $z: -1);
+			@include mixins.position($top: auto, $left: 0, $right: 0, $z: -1);
 			margin: $dropdown-content-gap 0 0 0;
 			opacity: 0;
 			visibility: hidden;
-			@include mixins.transition($dropdown-transition-closed);
+			transition: $dropdown-transition-closed;
 			transform-origin: top;
 			@media (prefers-reduced-motion: no-preference) {
 				transform: $dropdown-transform-closed;
 			}
 			padding: $dropdown-spacing;
-			@if $dropdown-color-04 != false and $dropdown-color-01 != $dropdown-color-04 {
+			@if $dropdown-color-04 and $dropdown-color-01 != $dropdown-color-04 {
 				border-color: $dropdown-color-04;
 			}
-			@if $dropdown-color-05 != false and $dropdown-color-02 != $dropdown-color-05 {
+			@if $dropdown-color-05 and $dropdown-color-02 != $dropdown-color-05 {
 				background-color: $dropdown-color-05;
 			}
 		}

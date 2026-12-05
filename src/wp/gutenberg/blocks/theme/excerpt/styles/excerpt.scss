@@ -1,0 +1,18 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// THEME - EXCERPT
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	.wp-block-post-excerpt {
+		.wp-block-post-excerpt__excerpt {
+			margin: 0;
+		}
+		.wp-block-post-excerpt__more-text {
+			margin: theme.$spacing-x1 0 0 0;
+		}
+	}

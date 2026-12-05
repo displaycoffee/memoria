@@ -1,0 +1,32 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// EMBED - MIXCLOUD
+//// --------------------------------------------------------------------------
+
+	// Configuration
+
+	$mixcloud-height: 120px; // height of Mixcloud's classic player, which doesn't scale with its width
+
+	// Style block
+
+	.wp-block-embed-mixcloud {
+		.wp-block-embed__wrapper {}
+	}
+	// Note: :is() matches memoria's entry content, plus the editor's root block list (.is-root-container), and keeps a single class's specificity
+	:is(.wp-embed-responsive, .entry-content, .is-root-container) {
+		.wp-block-embed-mixcloud {
+			.wp-block-embed__wrapper {
+				// Drop the aspect ratio WordPress saves (e.g. 21:9), since a percentage height leaves whitespace or squashes the fixed-height player as the width changes
+				&:before {
+					display: none;
+				}
+				iframe {
+					position: static;
+					height: $mixcloud-height;
+				}
+			}
+		}
+	}

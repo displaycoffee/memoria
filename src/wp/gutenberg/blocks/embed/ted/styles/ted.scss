@@ -1,0 +1,13 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// EMBED - TED
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	.wp-block-embed-ted {
+		.wp-block-embed__wrapper {}
+	}

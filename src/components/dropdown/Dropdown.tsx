@@ -3,7 +3,7 @@ import './styles/dropdown.scss';
 
 /* Scripts */
 import type { DropdownButtonAttributesType, DropdownProps, DropdownButtonProps, DropdownContentProps } from './scripts/dropdown-types';
-import { useFormattedId } from '@displaycoffee/scripts/hooks';
+import { useFormattedId } from '@displaycoffee/memoria/hooks';
 
 /* Components */
 import { Button } from '@/components/forms/Forms';

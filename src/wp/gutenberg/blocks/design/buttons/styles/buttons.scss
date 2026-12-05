@@ -1,0 +1,63 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// DESIGN - BUTTONS
+//// --------------------------------------------------------------------------
+
+	// Imports
+
+	@use './_button';
+
+	// Style block
+
+	.wp-block-buttons {
+		&.is-vertical {
+			flex-direction: column;
+			& > .wp-block-button:last-child {
+				margin-bottom: 0;
+			}
+		}
+		&.is-content-justification-left {
+			justify-content: flex-start;
+			&.is-vertical {
+				align-items: flex-start;
+			}
+		}
+		&.is-content-justification-center {
+			justify-content: center;
+			&.is-vertical {
+				align-items: center;
+			}
+		}
+		&.is-content-justification-right {
+			justify-content: flex-end;
+			&.is-vertical {
+				align-items: flex-end;
+			}
+		}
+		&.is-content-justification-space-between {
+			justify-content: space-between;
+		}
+		&.aligncenter {
+			text-align: center;
+		}
+		&[style*='text-decoration'] {
+			.wp-block-button, .wp-block-button > .wp-block-button__link {
+				text-decoration: inherit;
+			}
+		}
+		&.has-custom-font-size {
+			.wp-block-button > .wp-block-button__link {
+				font-size: inherit;
+			}
+		}
+		& > .wp-block-button {
+			display: inline-block;
+			margin: 0;
+		}
+		.wp-block-button > .wp-block-button__link {
+			width: 100%;
+		}
+	}

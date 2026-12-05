@@ -1,0 +1,31 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// WIDGETS - CATEGORIES LIST
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	// Note: list styles are from wp/gutenberg/common/blocks/styles/blocks.scss, and dropdown styles are from wp/gutenberg/common/forms/styles/forms.scss.
+
+	.wp-block-categories {
+		&.alignleft {
+			margin-right: theme.$spacing-x4;
+		}
+		&.alignright {
+			margin-left: theme.$spacing-x4;
+		}
+		&.wp-block-categories-dropdown.aligncenter {
+			text-align: center;
+		}
+	}
+	.wp-block-categories-list {}
+	.wp-block-categories-dropdown {
+		// Note: the editor's label is a div (the frontend's is a label, which common/forms sizes)
+		& > div.wp-block-categories__label:not(.screen-reader-text) {
+			flex: 0 1 auto;
+			width: auto;
+		}
+	}

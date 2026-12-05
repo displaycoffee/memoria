@@ -1,0 +1,79 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// WIDGETS - LATEST COMMENTS
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	.wp-block-latest-comments {
+		&, ol, li {
+			list-style: none;
+		}
+		&, ol {
+			padding: 0;
+		}		
+		&[style*='font-size'], &[class*='-font-size'] {
+			a {
+				font-size: inherit;
+			}
+		}
+		&.has-avatars {
+			.wp-block-latest-comments__comment {
+				@include mixins.flex-layout((flex-flow: row nowrap));
+				gap: theme.$spacing-x2;
+				.avatar, article {
+					min-width: 1px;
+				}
+				article {
+					flex: 1 1 0%;
+					.wp-block-latest-comments__comment-excerpt, .wp-block-latest-comments__comment-meta {
+						margin-left: 0;
+					}
+				}
+			}
+		}
+		.wp-block-latest-comments__comment, .wp-block-latest-comments__comment article > *, 
+		.wp-block-latest-comments__comment article .wp-block-latest-comments__comment-excerpt > * {
+			&:last-child {
+				margin-bottom: 0;
+			}
+		}
+		.wp-block-latest-comments__comment {
+			margin: 0 0 theme.$spacing-x4 0;
+			article {
+				& > *, .wp-block-latest-comments__comment-excerpt > * {
+					margin: 0 0 theme.$spacing-x2 0;
+				}
+				.wp-block-latest-comments__comment-meta {
+					time {
+						font-size: inherit;
+						display: block;
+						margin: theme.$spacing-x2 0 0 0;
+					}
+				}
+			}
+			.avatar {
+				@include mixins.position($type: relative, $top: 2px);
+			}
+		}
+	}
+	@include mixins.respond(theme.$breakpoint-md) {
+		.wp-block-latest-comments {
+			.wp-block-latest-comments__comment {
+				article {
+					.wp-block-latest-comments__comment-meta {
+						time {
+							display: inline;
+							margin: 0;
+							&:before {
+								content: ' - ';
+							}
+						}
+					}
+				}
+			}
+		}
+	}

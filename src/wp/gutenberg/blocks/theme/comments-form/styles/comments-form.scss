@@ -1,0 +1,37 @@
+// Local Sass modules
+@use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
+@use '_core/styles/_theme';
+
+//// THEME - COMMENTS FORM
+//// --------------------------------------------------------------------------
+
+	// Style block
+
+	.wp-block-post-comments-form {
+		&[style*='font-weight'] :where(.comment-reply-title) {
+			font-weight: inherit;
+		}
+		&[style*='font-family'] :where(.comment-reply-title) {
+			font-family: inherit;
+		}
+		&[class*='-font-size'] :where(.comment-reply-title), &[style*='font-size'] :where(.comment-reply-title) {
+			font-size: inherit;
+		}
+		&[style*='font-style'] :where(.comment-reply-title) {
+			font-style: inherit;
+		}
+		&[style*='line-height'] :where(.comment-reply-title) {
+			line-height: inherit;
+		}
+		&[style*='letter-spacing'] :where(.comment-reply-title) {
+			letter-spacing: inherit;
+		}
+		.comment-reply-title {
+			small {
+				@include mixins.position($type: relative, $top: -5px);
+				padding: 0 0 0 theme.$spacing-x4;
+				font-size: functions.em(12px, rem);
+			}
+		}
+	}

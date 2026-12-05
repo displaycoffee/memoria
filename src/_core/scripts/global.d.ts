@@ -1,6 +1,6 @@
 /* Packages */
 import type { SyntheticEvent } from 'react';
-import type { UtilsType as UtilsSharedType, UtilsBrowserType as UtilsSharedBrowserType } from '@displaycoffee/scripts/utils-types';
+import type { UtilsType as UtilsSharedType, UtilsBrowserType as UtilsSharedBrowserType } from '@displaycoffee/memoria/utils-types';
 import type themeJson from '@/_core/tokens/theme.json';
 import type { icons } from '@/_core/data/icons';
 

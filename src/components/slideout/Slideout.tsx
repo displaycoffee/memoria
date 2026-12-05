@@ -3,7 +3,7 @@ import './styles/slideout.scss';
 
 /* Scripts */
 import type { SlideoutProps } from './scripts/slideout-types';
-import { useFormattedId } from '@displaycoffee/scripts/hooks';
+import { useFormattedId } from '@displaycoffee/memoria/hooks';
 import { slideout } from './scripts/slideout';
 
 /* Components */

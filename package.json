@@ -12,7 +12,7 @@
 		"node": "^24"
 	},
 	"scripts": {
-		"generate:tokens": "tokens-generate",
+		"generate:tokens": "memoria tokens",
 		"dev": "npm run generate:tokens && set NODE_OPTIONS=--use-system-ca && astro dev",
 		"build": "npm run generate:tokens && set NODE_OPTIONS=--use-system-ca && astro build && npx prettier --write \"dist/**/*.html\" --ignore-path /dev/null",
 		"build:preview": "npm run generate:tokens && set NODE_OPTIONS=--use-system-ca && astro build --mode preview && npx prettier --write \"dist/**/*.html\" --ignore-path /dev/null && astro preview --mode preview",
@@ -26,9 +26,7 @@
 		"@astrojs/check": "^0.9.10",
 		"@astrojs/node": "^11.1.7",
 		"@astrojs/react": "^7.0.1",
-		"@displaycoffee/burmecia": "^1.1.1",
-		"@displaycoffee/styles": "^1.0.1",
-		"@displaycoffee/tokens": "^2.0.0",
+		"@displaycoffee/memoria": "^1.0.0",
 		"@eslint/js": "^9.39.5",
 		"@iconify-json/lucide": "^1.2.140",
 		"@iconify-json/tabler": "^1.2.41",
@@ -57,7 +55,6 @@
 	"dependencies": {
 		"@arraypress/waveform-player": "^1.30.2",
 		"@astrojs/sitemap": "^3.7.4",
-		"@displaycoffee/scripts": "^2.1.0",
 		"react": "^19.3.0",
 		"react-dom": "^19.3.0",
 		"react-error-boundary": "^6.1.6"

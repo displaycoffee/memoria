@@ -1,5 +1,5 @@
 /* Packages */
-import type { ThemeMode } from '@displaycoffee/tokens';
+import type { ThemeMode } from '@displaycoffee/memoria/tokens';
 
 /* Scripts */
 import { settings } from '@/_core/data/settings';

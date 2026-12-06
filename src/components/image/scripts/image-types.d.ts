@@ -13,6 +13,7 @@ type Image = {
 	title?: string;
 	width?: number;
 	wrapperClasses?: string[];
+	wrapperElement?: 'div' | 'figure' | 'span'; // use span inside inline-only elements like buttons
 };
 
 type ImageAttributes = ImgHTMLAttributes<HTMLImageElement> & {
@@ -20,7 +21,7 @@ type ImageAttributes = ImgHTMLAttributes<HTMLImageElement> & {
 	'data-image-size'?: string;
 };
 
-type WrapperAttributes = HTMLAttributes<HTMLDivElement>;
+type WrapperAttributes = HTMLAttributes<HTMLElement>;
 
 /* Export types */
 export type ImageAttributesType = ImageAttributes;

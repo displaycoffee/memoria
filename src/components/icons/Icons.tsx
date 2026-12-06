@@ -15,8 +15,8 @@ export const Icon = (props: IconsProps) => {
 	if (size) iconClasses.push(`${iconClass}-${size}`);
 
 	return (
-		<div className={iconClasses.join(' ')}>
+		<span className={iconClasses.join(' ')}>
 			<IconComponent className={'icon'} aria-hidden={'true'} focusable={'false'} />
-		</div>
+		</span>
 	);
 };

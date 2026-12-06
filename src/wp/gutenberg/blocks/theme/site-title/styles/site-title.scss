@@ -12,8 +12,8 @@
 		a {
 			// Same as headings, so a paragraph site title's link matches its text
 			color: inherit;
-		}
-		a:not(.no-decoration, .wp-block-button__link, .wp-block-file__button, .wp-block-navigation-item__content):not(:has(.button-label)) {
-			text-decoration: none;
+			&, &:active, &:hover {
+				text-decoration: none;
+			}
 		}
 	}

@@ -11,7 +11,9 @@
 	.wp-block-post-title {
 		word-break: normal;
 		overflow-wrap: anywhere;
-		a:not(.no-decoration, .wp-block-button__link, .wp-block-file__button, .wp-block-navigation-item__content):not(:has(.button-label)) {
-			text-decoration: none;
+		a {
+			&, &:active, &:hover {
+				text-decoration: none;
+			}
 		}
 	}

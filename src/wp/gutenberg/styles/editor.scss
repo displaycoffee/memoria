@@ -3,6 +3,7 @@
 
 // Local Sass modules
 @use 'pkg:@displaycoffee/memoria/functions';
+@use 'pkg:@displaycoffee/memoria/mixins';
 @use '_core/styles/_theme';
 
 //// EDITOR
@@ -29,16 +30,8 @@
 			box-sizing: border-box;
 		}
 	}
-
 	:where(.editor-styles-wrapper) {
 		@include meta.load-css('layout/container/styles/_typography');
 		@include meta.load-css('wp/gutenberg/styles/gutenberg');
-		// Note: the editor's version of layout/container/styles/_base's .margin-trim rules, with the root block list as the parent
-		p, h1, h2, h3, h4, h5, h6, hr, .is-root-container > div, .is-root-container > section, 
-		.is-root-container > [class*='wp-block'] {
-			margin: 0 0 theme.$spacing-x4 0;
-		}
-		.is-root-container > *:last-child {
-			margin-bottom: 0;
-		}
+		@include mixins.margin-trim($spacing: theme.$spacing-x4, $selector: '.is-root-container');
 	}

@@ -62,10 +62,10 @@
 				transform: none;
 			}
 			svg {
-				@include mixins.sizing(48px, 48px);
+				@include mixins.sizing(48px);
 			}
 			.waveform-icon-pause svg {
-				@include mixins.sizing(42px, 42px);
+				@include mixins.sizing(42px);
 			}
 		}
 		.waveform-player.has-play-button-artwork {

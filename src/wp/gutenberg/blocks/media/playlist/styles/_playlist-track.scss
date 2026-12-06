@@ -39,7 +39,7 @@
 			}
 			.wp-block-playlist-track__image {
 				flex: 0 0 50px;
-				@include mixins.sizing(50px, 50px);
+				@include mixins.sizing(50px);
 				border: 1px solid rgb(0 0 0 / 8%);
 				object-fit: cover;
 			}

@@ -24,7 +24,7 @@
 				display: flex;
 			}
 			a, img {
-				@include mixins.sizing(100%, 100%);
+				@include mixins.sizing(100%);
 				flex: 1 0 0%;
 				object-fit: cover;
 			}

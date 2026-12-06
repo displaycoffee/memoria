@@ -38,14 +38,14 @@
 			cursor: pointer;
 			@include mixins.position($type: relative, $top: 2.5px);
 			appearance: none;
-			@include mixins.sizing(16px, 16px);
+			@include mixins.sizing(16px);
 			padding: 2px;
 			background-color: theme.$color-form-field-bg;
 			border: 1px solid theme.$color-form-field-border;
 			&:before {
 				content: '';
 				display: block;
-				@include mixins.sizing(100%, 100%);
+				@include mixins.sizing(100%);
 			}
 			&:checked:before {
 				// Note: the check is a mask so it takes the field text color and follows the theme toggle
@@ -159,7 +159,7 @@
 				$select-mask-image: functions.svg-encode('<svg viewBox="0 0 24 24"><path fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6"></path></svg>');
 				content: '';
 				@include mixins.position($right: theme.$spacing-x2, $bottom: (extends.$forms-select-height - $select-icon-size) * 0.5);
-				@include mixins.sizing($select-icon-size, $select-icon-size);
+				@include mixins.sizing($select-icon-size);
 				background-color: theme.$color-form-field-body;
 				mask: $select-mask-image center / contain no-repeat;
 				pointer-events: none;

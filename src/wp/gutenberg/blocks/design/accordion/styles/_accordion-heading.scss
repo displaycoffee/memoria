@@ -42,7 +42,7 @@
 			.wp-block-accordion-heading__toggle-icon {
 				flex: 0 1 auto;
 				@include mixins.flex-layout((display: inline-flex, flex-flow: column nowrap));
-				@include mixins.sizing(theme.$icon-xl, theme.$icon-xl);
+				@include mixins.sizing(theme.$icon-xl);
 				line-height: theme.$icon-xl;
 				font-weight: 400;
 				font-size: theme.$icon-xl;

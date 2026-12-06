@@ -15,7 +15,7 @@
 					.css-answer-row {
 						.css-answer-input {
 							@include mixins.position($type: relative, $top: 1px);
-							@include mixins.sizing(16px, 16px);
+							@include mixins.sizing(16px);
 							border: 1px solid theme.$color-form-field-border;
 							background-color: theme.$color-form-field-bg;
 							&:has(input[type='radio']:checked) {
@@ -34,7 +34,7 @@
 							&:after {
 								content: '';
 								display: block;
-								@include mixins.sizing(8px, 8px);
+								@include mixins.sizing(8px);
 								@include mixins.position-fill;
 							}
 							input[type='radio'] {

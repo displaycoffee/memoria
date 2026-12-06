@@ -74,7 +74,7 @@
 				}
 				img {
 					position: absolute;
-					@include mixins.sizing(100%, 100%);
+					@include mixins.sizing(100%);
 					object-fit: cover;
 				}
 			}

@@ -23,25 +23,25 @@
 		&.has-small-icon-size {
 			font-size: theme.$icon-md;
 			.wp-social-link svg {
-				@include mixins.sizing(theme.$icon-md, theme.$icon-md);
+				@include mixins.sizing(theme.$icon-md);
 			}
 		}
 		&, &.has-normal-icon-size {
 			font-size: theme.$icon-xl;
 			.wp-social-link svg {
-				@include mixins.sizing(theme.$icon-xl, theme.$icon-xl);
+				@include mixins.sizing(theme.$icon-xl);
 			}
 		}
 		&.has-large-icon-size {
 			font-size: 36px;
 			.wp-social-link svg {
-				@include mixins.sizing(36px, 36px);
+				@include mixins.sizing(36px);
 			}
 		}
 		&.has-huge-icon-size {
 			font-size: 48px;
 			.wp-social-link svg {
-				@include mixins.sizing(48px, 48px);
+				@include mixins.sizing(48px);
 			}
 		}
 		&.aligncenter {
@@ -111,7 +111,7 @@
 	}
 	.wp-block-social-links.is-style-logos-only .wp-social-link svg {
 		// Note: outside :where() so it beats the icon sizes above (same specificity, but later), making logos 1.25x the icon size like WordPress
-		@include mixins.sizing(1.25em, 1.25em);
+		@include mixins.sizing(1.25em);
 	}
 	:where(.wp-block-social-links .wp-social-link a) {
 		padding: theme.$spacing-x1;

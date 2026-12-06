@@ -23,7 +23,7 @@
 			outline-offset: 2px;
 		}
 		svg {
-			@include mixins.sizing(24px, 24px);
+			@include mixins.sizing(24px);
 			fill: currentColor;
 			display: block;
 			flex-shrink: 0;

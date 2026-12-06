@@ -16,7 +16,7 @@
 		.icon {
 			display: block;
 			margin: auto;
-			@include mixins.sizing(100%, 100%);
+			@include mixins.sizing(100%);
 			line-height: 1;
 		}
 	}

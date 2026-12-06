@@ -92,7 +92,7 @@
 			@include mixins.position($inset: 0);
 			margin: 0;
 			padding: 0;
-			@include mixins.sizing(100%, 100%);
+			@include mixins.sizing(100%);
 		}
 		.wp-block-cover__image-background, video.wp-block-cover__video-background, .wp-block-cover__embed-background {
 			max-width: none;

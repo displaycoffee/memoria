@@ -48,7 +48,7 @@
 		--overlay-easing-closed: #{$lightbox-easing-in};
 		--overlay-easing-open: #{$lightbox-easing-out};
 		--overlay-transform-closed: translateY(-150%);
-		@include mixins.sizing(100%, 100%);
+		@include mixins.sizing(100%);
 		background-color: $lightbox-color-01; // the dialog itself is the dark layer, so it slides in with the image
 		&[data-navigation-button-type='icon'] {
 			.lightbox-close, .lightbox-navigation .lightbox-navigation-button {
@@ -104,7 +104,7 @@
 			max-height: 100%;
 			padding: calc($lightbox-spacing * 2 + $lightbox-button-height) calc($lightbox-spacing * 2 + $lightbox-button-width);
 			.image-wrapper {
-				@include mixins.sizing(100%, 100%);
+				@include mixins.sizing(100%);
 				img {
 					max-height: 100%;
 					margin: auto;

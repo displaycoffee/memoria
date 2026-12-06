@@ -116,7 +116,7 @@
 			svg {
 				display: block;
 				margin: auto;
-				@include mixins.sizing(100%, 100%);
+				@include mixins.sizing(100%);
 				line-height: 1;
 				transition: transform ease $navigation-duration;
 				stroke: theme.$color-body;

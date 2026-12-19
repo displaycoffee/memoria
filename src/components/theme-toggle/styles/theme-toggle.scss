@@ -34,7 +34,7 @@
 			outline-offset: 2px;
 		}
 		&:has(.theme-toggle-choice:not(:checked)) {
-			.icon-wrapper-sun {
+			.theme-toggle-icon-light {
 				display: none;
 			}
 		}
@@ -42,7 +42,7 @@
 			.icon-wrapper {
 				color: $theme-toggle-color-02;
 			}
-			.icon-wrapper-moon {
+			.theme-toggle-icon-dark {
 				display: none;
 			}
 		}

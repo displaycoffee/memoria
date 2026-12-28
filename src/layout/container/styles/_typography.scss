@@ -110,7 +110,7 @@
 
 	// Style block
 
-	h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6, .wp-block-query-total, .wp-block-calendar caption {
+	h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6, .wp-block-query-total, .wp-block-calendar caption {
 		font-family: theme.$font-family-header;
 		font-weight: theme.$font-weight-header;
 		font-style: theme.$font-style-header;
@@ -138,7 +138,7 @@
 	h4, .h4, .has-h-4-font-size, .wp-block-query-total, .wp-block-calendar caption {
 		font-size: functions.em(22px, rem);
 	}
-	h5, h6, .h5, .h6, .has-h-5-font-size, .has-h-6-font-size {
+	h5, .h5, .has-h-5-font-size, h6, .h6, .has-h-6-font-size {
 		font-size: functions.em(20px, rem);
 	}
 

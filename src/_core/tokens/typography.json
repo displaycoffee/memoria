@@ -27,6 +27,11 @@
 			"body": { "$value": "/assets/fonts/open-sans", "$extensions": { "sass": false } },
 			"header": { "$value": "/assets/fonts/montserrat", "$extensions": { "sass": false } }
 		},
+		"preload": {
+			"body": { "$value": true, "$extensions": { "sass": false } },
+			"body-bold": { "$value": true, "$extensions": { "sass": false } },
+			"header-bold": { "$value": true, "$extensions": { "sass": false } }
+		},
 		"size": {
 			"$type": "dimension",
 			"base": { "$value": "16px" },
